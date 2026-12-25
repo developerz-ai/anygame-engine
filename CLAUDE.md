@@ -8,6 +8,10 @@ Open-source, AI-first game engine: small C++23 kernel + replaceable modules. A g
 
 **Current stage: docs only.** No engine code exists. Do not scaffold code until asked.
 
+## Finding code: ulsp
+
+Ask the `ulsp` MCP server before a grep and read loop: `explore` for where something is and how it works, `relations` for who calls it. Before you change a symbol run `impact`, and fix the cause its callers share. Grep stays right for strings, comments and config.
+
 ## Commands
 ```bash
 bin/setup          # install tools, run the gate
