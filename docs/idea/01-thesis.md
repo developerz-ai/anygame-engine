@@ -15,6 +15,8 @@ Thirty years of engines show why. Every monolithic engine bakes in one answer to
 
 AnyGame bakes in none of them. The kernel knows about memory, jobs, data, reflection and plugins. Time, simulation model, authority and rendering are all modules behind versioned interfaces.
 
+The long-term ambition is to be [for games what Linux is for computers](63-linux-for-games.md), and the everyday promise is that [the user's AI writes as little as possible](64-declare-the-game.md).
+
 ## Design rules
 
 1. **Everything above the kernel is a plugin.** First-party modules get no private API. If the built-in renderer needs a hook, that hook is public.

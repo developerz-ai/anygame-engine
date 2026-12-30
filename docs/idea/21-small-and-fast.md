@@ -2,7 +2,9 @@
 
 **Hardware got far faster. Games mostly spent the gain.** Old games were small and fast because they had no choice. AnyGame keeps that discipline by default, so better hardware buys a better game, not a heavier one.
 
-Scale of what is possible, recalled and not re-checked: the original Super Mario Bros. cartridge held about 40 KB, and the 2004 demoscene shooter .kkrieger fits in 96 KB by generating its content at startup.
+Scale of what is possible: the 2004 demoscene shooter .kkrieger [fits in 96 KB](https://fgiesen.wordpress.com/2012/04/08/metaprogramming-for-madmen/) by generating its content at startup. The original Super Mario Bros. cartridge held about 40 KB (recalled, not re-checked).
+
+The order to optimise in, with evidence, is the [optimisation playbook](58-optimization-playbook.md).
 
 Numbers here are proposed targets until CI measures them. Like every default, a game can override them ([rule 8](01-thesis.md#design-rules)).
 

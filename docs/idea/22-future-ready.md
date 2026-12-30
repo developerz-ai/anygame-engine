@@ -32,6 +32,47 @@ Depends on [adapters](05-extending.md#adapters-the-shape-of-every-integration) a
 
 **The architecture test:** if a new feature needs a kernel edit, stop. Either an extension point is missing, so add it publicly, or the kernel contract truly must change, which needs a decision record, a new major version and an `ag migrate` path. Run this test against each new module, and prove it by building at least one first-party module per phase using only public APIs.
 
+## The past as a test
+
+We cannot test against ideas nobody has had. **We can test against ideas that once surprised everyone.** For each one, ask: if the engine had been finished the year before, where would this have gone in, and would the kernel have changed?
+
+| Surprise | Goes in as | Needs a kernel edit? |
+|---|---|---|
+| Physics as a toy | Another `physics` adapter, plus verbs | No |
+| Portals you can walk through | View graph entry, `physics.query` wrapper, a kind of link between places | No, **if positions always go through `world.coords`** |
+| Rewinding time | A policy on `snapshot` | No |
+| Rollback for fighting games | A `net` module on snapshots | No, **only because snapshots are in the kernel** |
+| Block worlds | A `world` module that answers the same ground query | No |
+| A hundred players on one island | Relevancy and spatial modules | No |
+| Auto-battlers | Rules, tables, a kit | No |
+| VR and hand tracking | View and input adapters | No, **if a World may have many views** |
+| Animation chosen by search | An `anim` node | No |
+| Geometry in tiny clusters | A renderer module with its own asset type | No |
+| Pictures made of soft points | Asset type and render pass | No |
+| Characters that talk freely | An `ai.llm` adapter, outside the simulation | No |
+| The phone's camera as the world | Input adapter, view background | No |
+| A world shared with other games | `service` and `identity` ports | No |
+
+The bold notes matter most: each names a kernel promise that must exist **before** the surprise. Add a row whenever the industry surprises us, and treat any "yes" as an urgent design bug.
+
+## How a new idea gets in
+
+```text
+spike in one game  ─►  package  ─►  recommended block  ─►  default in a kit
+   (anyone, today)      (anyone)     (2 real games,          (measured better
+                                      conformance passes)     than the old one)
+```
+
+| Step | Who decides | What it must bring |
+|---|---|---|
+| **Spike** | The game's author | Nothing. No permission, no review |
+| **Package** | Its author | Schema, tests, `ag describe` text |
+| **Recommended** | Module maintainers | Two games that use it, and a number that shows the gain |
+| **Default** | Public decision record | Better for the kit's sample game, and a way to keep the old one |
+| **Retired** | Public decision record | A migration, and still installable as a package |
+
+**A new way to design games needs new words, not only new code.** Any package can add a kind, a verb, a rule, a genre kit or a check to the [declaration layer](64-declare-the-game.md#out-of-your-way), and agents learn it from `ag describe` the same minute. The [imagination lab](62-imagination-lab.md) is where the strangest ones start.
+
 ## What will change, and how the design absorbs it
 
 | What may change | Design answer | Work when it happens |

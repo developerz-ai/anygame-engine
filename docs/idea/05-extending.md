@@ -67,11 +67,13 @@ use = "postgres"
 | `render.upscale` | DLSS, FSR, XeSS, MetalFX, spatial |
 | `physics2d`, `physics3d` | Built-in kinematic, Box2D, Jolt, in-house |
 | `audio` | miniaudio, Steam Audio, vendor middleware |
-| `script` | Luau, C#, Wren, AngelScript, WASM |
+| `script` | Luau, C#, AngelScript, WebAssembly |
 | `net.transport` | UDP, GameNetworkingSockets, WebTransport, platform relays |
 | `persist`, `cache`, `events`, `jobs` | Postgres, SQLite, Redis-protocol, NATS, Kafka |
 | `identity`, `commerce`, `platform.services` | Steam, PSN, Xbox, Apple, Google, a game's own |
-| `asset.import` | glTF, USD, Tiled, LDtk |
+| `asset.import` | glTF, FBX, USD, Tiled, LDtk |
+| `text`, `ui` | HarfBuzz with SheenBidi, RmlUi, a game's own |
+| `video`, `crash`, `crypto` | dav1d or the system's decoder, Sentry Native, libsodium |
 | `asset.generate` | ts23d, Kubeez, local GPU models, any provider |
 | `ai.llm` | On-device or hosted providers |
 | `telemetry` | OpenTelemetry, any collector |
@@ -87,7 +89,22 @@ Adapter rules:
 - **Unused adapters are not linked.**
 - **A game can add its own port or adapter** with no engine change and no fork.
 
+## Bring your own core
+
+Some games exist because of one system nobody else has: destructible voxels, falling sand, soft-body cars. [The teams that built them](70-custom-engines.md) wrote a whole engine to protect one idea. AnyGame should let them write only the idea.
+
+| The game brings | The engine still gives |
+|---|---|
+| Its own storage and its own step | Jobs, memory arenas, clocks, snapshot hooks, debug drawing |
+| Its own renderer, or one pass | Window, input, GPU port, render graph, upscaling |
+| Its own frame order | Everything else, called when the game says so |
+
+**No block may assume that each thing has a transform, a mesh or an entity.** Check: a sample whose world is a custom voxel store runs on public ports only, with no engine mesh in the build.
+
 ## Packages
+
+A **distribution** is a package too: an engine version, a set of modules, defaults and tools, published under one name ([Linux for games](63-linux-for-games.md#4-distributions)).
+
 
 - A package = manifest (`anygame.toml`) + modules + assets + schema + tests + an `AGENTS.md` describing itself to AI tools.
 - A registry with semver resolution and lockfiles, like Cargo. Games depend on packages; they never copy engine source.

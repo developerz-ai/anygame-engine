@@ -20,3 +20,4 @@
 - Merging two world copies and thousands of layer hops lose and duplicate nothing.
 - A soak test of bot clients finds no item duplication in the economy audit.
 - Restarting the whole stack restores persisted world state.
+- Bandwidth per client stays the same with 200 and 2,000 bots in one zone ([maths](../idea/58-optimization-playbook.md#thousands-of-players-mmo)).

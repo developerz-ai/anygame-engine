@@ -12,7 +12,7 @@ Planned design as of 2026-11. Games named here are references for the technique 
 | Halo: Combat Evolved Anniversary | [Original engine ran gameplay while a second engine rendered the new look](https://gamedeveloper.com/business/making-i-halo-anniversary-i-work), with [a live toggle](https://pcgamer.com/halo-ce-switch-graphics) | Press and developer accounts |
 | Age of Empires II: Definitive Edition | [Higher-resolution art as a separate optional pack](https://www.xbox.com/en-AU/games/store/enhanced-graphics-pack/9N2522ZB038Z) | Store page |
 
-Halo needed two engines because the original was never built for this, and [running both cost performance](https://www.videogamer.com/news/halo-2-anniversarys-campaign-currently-runs-at-30fps-but-343-promises-itll-be-60fps-at-launch). AnyGame gets the benefit from its architecture, and pays only for the look in use.
+Halo needed two engines because the original was never built for this, and [running both at once cost resolution in Halo 2: Anniversary](https://www.engadget.com/2014/10/09/343-halo-2-anniversary-campaign-not-at-native-1080p/). AnyGame gets the benefit from its architecture, and pays only for the look in use.
 
 ## How it works
 
@@ -74,7 +74,9 @@ fallback = "remaster"
 | Terminal and ASCII | `ascii` | Glyph grid as the framebuffer |
 | Toon and hand-drawn | `toon` | Outlines, ramp shading, animation on twos |
 
-Every preset is a render-graph preset, so a game can mix them or write its own.
+Most presets are render-graph presets, so a game can mix them or write its own. **Three are not: ray-cast, sector and voxel worlds need their own map data and collision,** so they are a choice of world and cannot be switched like a look ([dimensions](55-any-game-any-dimension.md)).
+
+A look may also never change the projection when the camera is part of the rules, as in games where turning the view changes what you can walk on.
 
 | Building block | What it does |
 |---|---|

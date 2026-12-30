@@ -132,7 +132,7 @@ Low-bit tags: mask with `alignof(T) - 1`, assert the pointer is aligned, and kee
 | CRTP | Static interface on older code | **Deducing this or concepts** in C++23 |
 | Deducing `this` | One function for const and non-const | Simple overload is clearer |
 | Non-owning function reference | Callback during a call | Callback must outlive the call |
-| `std::move_only_function` | Stored owner callback | Hot paths |
+| `std::move_only_function` | Stored owner callback, in tools only | Runtime code: libc++ does not have it yet |
 | `[[no_unique_address]]` | Empty allocator or policy members | **MSVC needs `[[msvc::no_unique_address]]`**, so wrap in a macro |
 | X-macros | Generated enum tables with no tooling | **Prefer the schema generator** |
 | Extern templates | Common instantiations | Rarely used templates |

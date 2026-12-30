@@ -6,8 +6,11 @@ What is still undecided. Settled questions move to [decisions](../decisions/READ
 
 | # | Blocks | Question | Next step |
 |---|---|---|---|
-| 9 | Phase 3 | Slang or HLSL as the shader source? | Spike both across D3D12, Vulkan, Metal and WebGPU before the render graph |
+| 9 | Phase 3 | Slang or HLSL as the shader source? | Leaning: **write in Slang, but do not rely on its [Metal and WebGPU output, both still marked experimental](https://github.com/shader-slang/slang)**. Spike four routes: Slang to DXIL, to SPIR-V, to DXIL then [Apple's converter](https://developer.apple.com/metal/shader-converter/), and to WGSL with fewer features. Ray query on Metal is the likeliest failure |
 | 13 | Each kit | What is each kit's original flagship game? | Name each sample game when its kit is planned |
+| 20 | Phase 1 | Which surface should the [declaration layer](../idea/64-declare-the-game.md) have: Luau, JSON edits, or both? And is it worth having at all? | Run the [trial](../idea/64-declare-the-game.md#try-it-before-building-it): 40 tasks, three forms, three model sizes, with a rule for dropping it. [Decision 020](../decisions/020-declaration-layer-in-luau.md) is proposed |
+| 21 | First stable release | Who maintains modules, how does someone become a maintainer, and how long is a release supported? | Draft governance and one LTS release a year ([Linux for games](../idea/63-linux-for-games.md)) before version 1.0 |
+| 22 | Phase 2 | Do we build an ahead-of-time compiler for typed Luau? | Only if batching and declarations miss the [speed targets](../idea/64-declare-the-game.md#no-penalty-for-lua) on a phone |
 | 19 | Slice 0.01 | How does CI get the GCC 16 baseline? | Hosted runners may not include it. Slice 0.01 must pin a container or lower the baseline with evidence |
 
 ## Resolved

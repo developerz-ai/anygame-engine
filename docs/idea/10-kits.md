@@ -22,6 +22,11 @@ A genre kit is a package that selects modules, sets conventions and ships a play
 | `kit.mmo` | fixed | mmo | Full backend, zones, instancing, economy, guilds |
 | `kit.moba` | fixed or deterministic | `orders` profile | Fog of war, data-driven abilities, lane and wave AI, items, replays, spectator relay |
 | `kit.mobile-casual` | variable | async services | Small binary, live ops, offline progress, store integration |
+| `kit.blank` | any | any | Nothing but a window, input and the declaration layer, for a game that fits no genre |
+
+**Starters** are thin presets over a kit or its modules, for one small shape: `maze`, `block_puzzle`, `runner`, `quiz`. They are packages of a few files, need no phase of their own, and `kit = "maze"` in a game file may name either.
+
+Which kit fits which of about 45 game shapes, and the earliest phase for each: [any game, any dimension](55-any-game-any-dimension.md).
 
 Kits compose: GTA Online is roughly `kit.openworld` + `kit.fps` + `kit.racing` + `kit.mmo`.
 
@@ -41,9 +46,9 @@ These are architecture stress tests, not products to recreate.
 
 As of 2026-11: GTA 6 launched on consoles this week, and Rockstar has published no engine internals, so the only legitimate sources are frame analysis and observation.
 
-- Digital Foundry's review found ray-traced global illumination and ray-traced reflections on every console version, with ray-traced shadows added on PS5 Pro, at a 30 fps target and roughly 1440p base resolution (summary, KitGuru).
-- **Lesson 1: lighting is fully dynamic.** No baked lightmaps means the world can change (time, weather, destruction, interiors) without re-baking. AnyGame's high-end tier is designed the same way, with the probe-based tier as fallback.
-- **Lesson 2: the frame budget goes to simulation density** (NPCs, traffic, physics, interiors), and Rockstar accepted 30 fps to pay for it. AnyGame must let a game make that trade explicitly: per-module time budgets visible in one profiler.
+- Digital Foundry's review found ray-traced global illumination and ray-traced reflections on every console version, with ray-traced shadows added on PS5 Pro, at a 30 fps target. Base resolution is roughly 1440p, but **720p on Series S**. Details and links are on [rung 9 of the graphics ladder](52-graphics-ladder.md#rung-9-what-the-best-looks-like-today).
+- **Lesson 1: lighting is fully dynamic.** The lighting appears to be fully real-time, which Rockstar has not confirmed. No baked lightmaps means the world can change (time, weather, destruction, interiors) without re-baking. AnyGame's high-end tier is designed the same way, with the probe-based tier as fallback.
+- **Lesson 2: the frame budget goes to simulation density** (NPCs, traffic, physics, interiors), and 30 fps probably pays for it. That is an inference, not a statement by Rockstar. AnyGame must let a game make that trade explicitly: per-module time budgets visible in one profiler.
 - **Lesson 3: RAGE was originally a set of components,** and Rockstar's lead artist described the modern engine as effectively a finished game that each new title builds on (TechRadar interview). That is the genre-kit idea: the reusable asset is the open-world game layer, not just the renderer.
 
 ## On reverse engineering

@@ -40,7 +40,7 @@ Adapters implement ports and may call vendor code. Domain modules call other mod
 | Direction | Upper layer calls lower layer | Kernel knowing about any module |
 | Module to module | Through a port, or through ECS data and events | Including another module's internals |
 | Vendor code | Inside one adapter | A vendor type above a port |
-| Client and server | Both depend on shared `game/` | Server code depending on `client/` |
+| Client and server | Both depend on the shared part of a feature | A server file depending on a client file |
 | Simulation and render | Extract step copies data one way | Simulation reading render state |
 | Determinism | Deterministic systems use World clock and RNG | Wall clock, unordered iteration, `ai.llm` |
 | Tools | Use the public command protocol | Tooling code paths in the runtime |

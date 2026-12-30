@@ -6,7 +6,7 @@
 
 1. Full RHI on D3D12, Vulkan, Metal, and the shader toolchain.
 2. Render graph, extract step, GPU-driven scene.
-3. Desktop tier: meshlets, clustered lighting, probe GI, cascades.
+3. Desktop tier: meshlets, clustered lighting, probe GI, cascades. Follow the [frame order](../idea/53-look-stack.md) and [rungs 5 to 7](../idea/52-graphics-ladder.md). Every pass also writes motion vectors and a reactive mask.
 4. 3D physics behind an interface, wrapping a Jolt-class library.
 5. Animation with timeline events.
 6. `net.replication`: prediction, lag compensation, relevancy, server fog.
@@ -16,7 +16,10 @@
 
 - A plugin adds a render pass with no engine source change.
 - Physics backends are swappable and pass `physics.conformance`.
-- No shader compilation happens during gameplay.
+- No shader compilation happens during gameplay. A scripted run with an empty driver cache reports zero pipelines missing from the cooked list.
+- Every material also draws without bindless resources, for the browser.
+- One reference scene renders on every rung built so far, with no object missing.
+- One file declares an online ability, and a build that would send a hidden field fails to compile.
 - Empty 3D shipped binary is under 25 MB.
 - A dedicated server runs headless with no render, audio or input modules.
 - Headless bots complete a full `kit.fps` match in CI.

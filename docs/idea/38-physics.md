@@ -234,9 +234,10 @@ Tiers are defined in [decision 012](../decisions/012-determinism-guarantee-tiers
 | Tier | Requirement |
 |---|---|
 | Same binary | Fixed step, stable ordering, same API call order |
-| Cross-platform | Fixed-point, software float, or a library's verified mode |
+| Cross-platform | Controlled hardware floats proven by a hash test, or a library's verified mode, or fixed-point ([decision 019](../decisions/019-controlled-floats-for-determinism.md)) |
 
-- [Box2D reproduces a simulation for the same input and binary regardless of thread count, and added cross-platform determinism in 3.1, but does not provide rollback determinism](https://box2d.org/documentation/md_simulation.html).
+- [Box2D is designed to be deterministic across thread counts and platforms](https://box2d.org/documentation/md_simulation.html). Version 3.2 adds an [experimental world snapshot meant for rollback](https://github.com/erincatto/box2d/blob/main/include/box2d/box2d.h). Prove save, restore and step again in our own test before a rollback kit relies on it.
+- [Box3D](https://box2d.org/posts/2026/06/announcing-box3d/) brings the same ideas to 3D: MIT, version 0.1, **alpha by its author's words**. A good second adapter to prove the port, not a default.
 - [Jolt has a `CROSS_PLATFORM_DETERMINISTIC` build option at roughly 8% cost](https://jrouwe.github.io/JoltPhysics/).
 - [Jolt contact callback order and active-body order are not deterministic](https://jrouwe.github.io/JoltPhysics/), so sort before gameplay reads them.
 - [Jolt `SaveState` records only what the step changes](https://jrouwe.github.io/JoltPhysics/). Game code restores anything else, and adding or removing bodies between saves breaks a restore.

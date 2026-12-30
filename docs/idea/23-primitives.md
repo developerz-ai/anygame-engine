@@ -23,6 +23,22 @@ Everything in a game is one of these. Like [Ultimate](18-agent-dev-cycle.md#ulti
 | `migration` | Upgrade for saved data, schemas or protocol | Client, server |
 | `test` | Headless gameplay check with bots | CI, local |
 
+### The words authors use
+
+Most authors never type those twelve. They use friendlier [kinds](64-declare-the-game.md), and each kind is a recipe over the primitives above, never a new thing beside them.
+
+| Author writes | Becomes |
+|---|---|
+| `thing` | `prefab` + `component`s, with `like` for inheritance of data |
+| `effect` | `component` + `system` that adds and removes changes together |
+| `rule` | `event` filter + `command`s, compiled into a `system` |
+| `ability` | `command` + `policy` + timeline + `effect`s |
+| `brain` | `component` + `system`, sliced over frames |
+| `level`, `place` | `world` content, with checks |
+| `table` | `asset` with one row per item |
+| `graph`, `timeline` | `asset` + `system` that walks it |
+| `hole` | `test` that is allowed to fail until somebody fills it |
+
 ### One declaration, every side
 
 ```cpp
@@ -62,13 +78,13 @@ struct [[ag::component, ag::replicated]] Health {
 
 | Area | Primitives |
 |---|---|
-| Rendering | RHI, render graph, 2D, 3D tiers, materials, lighting, VFX, upscaling, frame pacing |
+| Rendering | RHI, render graph, 2D, 3D tiers, [rungs from text to photoreal](52-graphics-ladder.md), materials, lighting, VFX, upscaling, frame pacing |
 | Animation | Clips, blending, IK, motion matching, cloth, physical animation |
 | Audio | Mixer, buses, spatial audio, music, voice |
 | Input | Actions, rebinding, gamepad, touch, gyro, haptics, buffering |
 | UI | HUD, menus, data binding, layout, immediate-mode debug, fonts |
 | Camera | Rigs, shake, collision, split screen |
-| Presentation | Interpolation, client prediction, reconciliation, sequencer, subtitles |
+| Presentation | Interpolation, client prediction, reconciliation, sequencer, [cutscenes, video](67-cutscenes-and-video.md), subtitles |
 | Player services | Local saves, settings, l10n, accessibility, photo mode, replay viewer |
 | Platform | Windowing, lifecycle, storage, achievements, store, overlays, thermal governor |
 | Shipping | Boot flow, patcher, crash capture, on-demand content |

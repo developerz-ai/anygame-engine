@@ -20,4 +20,5 @@
 - Economy writes are ACID transactions and never travel through replicated state.
 - Matchmaking starts and drains a real dedicated server.
 - With every backend service down, an offline-capable game keeps playing and syncs later.
-- A load test runs headless bot clients from the same game code.
+- A load test runs headless bot clients from the same game code, at 50 times the target, with a queue and no data loss.
+- `economy.graph` simulates a year of a sample economy in under a minute.

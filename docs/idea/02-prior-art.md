@@ -27,7 +27,7 @@ Each genre solved one problem better than anyone else, and that solution belongs
 | Life sim | The Sims | Smart objects: the object advertises what an agent can do with it; utility AI picks | `ai.utility`, `gameplay.smartobjects` |
 | Survival / voxel sandbox | Minecraft, Valheim, Teardown | Chunked editable worlds, voxel meshing, player-built structures with structural integrity, full destruction | `world.voxel`, `physics.destruction` |
 | Physics sandbox | BeamNG, Noita, Tears of the Kingdom | Soft-body vehicles, per-pixel falling-sand simulation, physics objects as a combinable gameplay language | `physics.soft`, `sim.cellular` |
-| 2D platformer | Celeste, Hollow Knight, Mario | Game feel as engine features: coyote time, input buffering, sub-pixel movement, hit-stop, pixel-perfect camera | `input.buffer`, `render2d`, `physics2d.kinematic` |
+| 2D platformer | Celeste, Mario | Game feel as engine features: coyote time, input buffering, sub-pixel movement, hit-stop, pixel-perfect camera | `input.buffer`, `render2d`, `physics2d.kinematic` |
 | Roguelike / procedural | Spelunky, Hades, No Man's Sky | Seeded generation, wave-function collapse, run state vs. meta state, everything reproducible from a seed | `pcg`, `rng` |
 | Bullet hell / survivors-like | Touhou, Vampire Survivors | 50k sprites and colliders in one batch; pooled, cache-linear entities with no per-object overhead | `ecs`, `render2d.batch` |
 | Puzzle / time manipulation | Braid, Baba Is You, Portal | Universal undo and rewind from state snapshots; rules as data; portal rendering and physics through seams | `sim.snapshot`, `render.portals` |

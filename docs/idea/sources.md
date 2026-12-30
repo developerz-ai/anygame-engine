@@ -4,7 +4,7 @@ Links checked 2026-11-21 from search results. Listing a source is not a guarante
 
 ## Unreal Engine
 
-- [Unreal Engine 5.8 release notes](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes) (Epic Games)
+- [Unreal Engine 5.8 release post](https://forums.unrealengine.com/t/unreal-engine-5-8-released/2729274) (Epic Games). The current version is [5.9](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes), 2026-12-10
 - [The road to Unreal Engine 6](https://www.unrealengine.com/en-US/news/the-road-to-ue-6) (Epic Games)
 - [Iris replication system](https://dev.epicgames.com/documentation/unreal-engine/iris-replication-system-in-unreal-engine?lang=en-US) (Epic Games)
 - [Mass Gameplay overview](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-gameplay-in-unreal-engine) (Epic Games)

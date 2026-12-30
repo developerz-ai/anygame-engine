@@ -38,7 +38,7 @@ The kernel owns clocks, not a game loop. A game's manifest chooses a loop module
 |---|---|---|
 | `loop.variable` | Variable delta, interpolated | Casual, narrative, most single-player |
 | `loop.fixed` | Fixed tick with render interpolation and sub-stepping | Racing, physics-heavy, shooters |
-| `loop.deterministic` | Fixed tick, fixed-point, software-float or strict-IEEE maths by tier, ordered jobs, snapshot/restore | Fighting, RTS, factory, replays |
+| `loop.deterministic` | Fixed tick, controlled floats or fixed-point by tier ([decision 019](../decisions/019-controlled-floats-for-determinism.md)), ordered jobs, snapshot/restore | Fighting, RTS, factory, replays |
 | `loop.turn` | Advances on commands, not time | Card, board, tactics |
 | `loop.audio` | Audio clock is master | Rhythm |
 
