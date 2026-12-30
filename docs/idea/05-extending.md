@@ -103,7 +103,7 @@ Some games exist because of one system nobody else has: destructible voxels, fal
 
 ## Packages
 
-A **distribution** is a package too: an engine version, a set of modules, defaults and tools, published under one name ([Linux for games](63-linux-for-games.md#4-distributions)).
+A **distribution** is a package too: an engine version, a set of modules, defaults and tools, published under one name ([the kernel for games](63-kernel-for-games.md#4-distributions)).
 
 
 - A package = manifest (`anygame.toml`) + modules + assets + schema + tests + an `AGENTS.md` describing itself to AI tools.

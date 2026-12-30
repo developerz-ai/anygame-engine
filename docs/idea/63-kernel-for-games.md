@@ -1,4 +1,4 @@
-# 🐧 63. Linux for games
+# 🧬 63. The kernel for games
 
 **AnyGame is one engine for any game, the way Linux is one kernel for any computer.** One small core that runs on almost anything, thousands of parts anyone can write or swap, many distributions for different people, and no owner who can take it away. Nobody asks what Linux "is for". Nobody should have to ask which games AnyGame is for.
 

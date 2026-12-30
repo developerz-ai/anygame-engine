@@ -1,6 +1,6 @@
 # AnyGame Engine
 
-**The Linux for games: one open engine for any game.** AI-first: small C++23 kernel + replaceable modules. A game is a manifest choosing modules. Any genre, look, size and device runs on the same kernel: `docs/idea/63-linux-for-games.md`. If a game cannot be built, that is an engine bug: a missing extension point.
+**The kernel for games: one open engine for any game.** Say it this way. Linux is a comparison in the text, never our slogan. AI-first: small C++23 kernel + replaceable modules. A game is a manifest choosing modules. Any genre, look, size and device runs on the same kernel: `docs/idea/63-kernel-for-games.md`. If a game cannot be built, that is an engine bug: a missing extension point.
 
 **Objective: we provide the building blocks that help developers and their agents build their game. We never stand between them and it.** New blocks must not change the architecture: a feature needing a kernel edit means a missing extension point. When a choice trades the developer's control for engine convenience, control wins.
 
@@ -48,7 +48,7 @@ C++: follow `docs/idea/29-cpp-decisions.md` first (decisions already made), then
 - `docs/idea/64-declare-the-game.md` — how a game is written: the least code possible, small to huge, offline or online, with a way out at every step. Proposed, and tested before it is built.
 - `docs/idea/69-developer-experience.md` — owns every `ag` command name and the habits all commands keep. Add a command there first.
 - `docs/idea/52-graphics-ladder.md`, `53-look-stack.md`, `55-any-game-any-dimension.md`, `56-every-device.md` — looks, genres and devices.
-- `docs/idea/63-linux-for-games.md` — what the engine is, how "any game" is tested, and the rule that an update never breaks a game.
+- `docs/idea/63-kernel-for-games.md` — what the engine is, how "any game" is tested, and the rule that an update never breaks a game.
 - `docs/build/open-questions.md` — unresolved conflicts. Check before relying on a contested point.
 - `.claude/commands/` — `/planx` (plan a build slice), `/feature` (write and ship docs).
 

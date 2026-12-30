@@ -13,7 +13,7 @@
 | Flywheel | Every game's friction can become a block, fix or playbook update through the opt-in [flywheel](../idea/27-flywheel.md) |
 | Docs | Markdown with runnable examples that CI executes |
 | Conformance | Every interface ships a suite any replacement must pass |
-| Museum | Every sample game ever shipped still builds, is finished by a bot and loads its old saves, on every release ([the regression rule](../idea/63-linux-for-games.md#1-the-rule-about-regressions)) |
+| Museum | Every sample game ever shipped still builds, is finished by a bot and loads its old saves, on every release ([the regression rule](../idea/63-kernel-for-games.md#1-the-rule-about-regressions)) |
 | Vocabulary | A new word in the [declaration layer](../idea/64-declare-the-game.md) needs two real games that wanted it. Unused words are removed |
 | Generated code | [Regenerate and compare](../idea/65-patterns-and-generated-code.md#rules-for-a-generator) in CI |
 | Budgets | Each module declares CPU, GPU and memory budgets. CI fails on regression |
