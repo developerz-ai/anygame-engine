@@ -12,7 +12,7 @@ Planned design as of 2026-11. Games named here are references for the technique 
 | Halo: Combat Evolved Anniversary | [Original engine ran gameplay while a second engine rendered the new look](https://gamedeveloper.com/business/making-i-halo-anniversary-i-work), with [a live toggle](https://pcgamer.com/halo-ce-switch-graphics) | Press and developer accounts |
 | Age of Empires II: Definitive Edition | [Higher-resolution art as a separate optional pack](https://www.xbox.com/en-AU/games/store/enhanced-graphics-pack/9N2522ZB038Z) | Store page |
 
-Halo needed two engines because the original was never built for this, and [running both cost performance](https://www.videogamer.com/news/halo-2-anniversarys-campaign-currently-runs-at-30fps-but-343-promises-itll-be-60fps-at-launch). AnyGame gets the benefit from its architecture, and pays only for the look in use.
+Halo needed two engines because the original was never built for this, and [running both at once cost resolution in Halo 2: Anniversary](https://www.engadget.com/2014/10/09/343-halo-2-anniversary-campaign-not-at-native-1080p/). AnyGame gets the benefit from its architecture, and pays only for the look in use.
 
 ## How it works
 

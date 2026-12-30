@@ -39,7 +39,7 @@ Two old lists still cover almost everything. Use them as a checklist: a game sho
 | **The ride that builds and releases** | Roller coasters, theatre, magic | Tension needs rest | `ai.director` pacing |
 | **Offside, shot clock, handicap** | Sport | Rules that force the good part to happen | `gameplay.tuning` |
 
-For hundreds more from the table, with diagrams, see [Building Blocks of Tabletop Game Design](https://www.routledge.com/Building-Blocks-of-Tabletop-Game-Design-An-Encyclopedia-of-Mechanisms/Engelstein-Shalev/p/book/9781032985107).
+For hundreds more from the table, with diagrams, see [Building Blocks of Tabletop Game Design](https://www.taylorfrancis.com/books/mono/10.1201/9780429430701/building-blocks-tabletop-game-design-geoffrey-engelstein-isaac-shalev).
 
 ## The video game ideas
 

@@ -112,7 +112,7 @@ These games are references for techniques. AnyGame copies no names, characters, 
 | More threads for a small system | 0.5 to 0.39 ms, for 30 times the processor use. Memory was the limit | [Factorio](https://www.factorio.com/blog/post/fff-421) |
 | Real fluid flow in pipes | Depended on build order. A simple shared pool was better | [Factorio](https://www.factorio.com/blog/post/fff-416) |
 | Randomness and moods for enemies | Players could not see them | [Bungie](https://www.jmeiners.com/shamans/papers/ai/the_illusion_of_intelligence.pdf) |
-| In-between frames for 2D-style animation | Smoother, and it looked wrong | [Arc System Works](https://www.ggxrd.com/Motomura_Junya_GuiltyGearXrd.pdf) |
+| In-between frames for 2D-style animation | Smoother, and it looked wrong | Arc System Works, from the speaker's slides (their site was down on 2026-12-30) |
 | An auction house in a loot game | [Players checked it first and played second](https://pcgamer.com/diablo-3-reaper-of-souls-loot-system-designed-to-cut-the-legs-out-from-the-auction-house) | Blizzard |
 
 ## Patents to know about

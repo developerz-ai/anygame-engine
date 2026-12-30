@@ -72,7 +72,7 @@ Large chunks plan, small chunks decorate. Because this is data, the engine can s
 | GPU and CPU disagree | [The WebGPU shading language allows loose accuracy](https://gpuweb.github.io/gpuweb/wgsl/). Gameplay reads one authority, and GPU noise is for looks |
 | Different on another compiler | [Standard C++ distributions are not specified exactly](https://eel.is/c++draft/rand.dist.general). `rng` ships its own, and `pcg` may not use the others |
 
-**Wrap, do not write:** [FastNoise2](https://github.com/Auburn/FastNoise2) (MIT, SIMD, node graph) for bulk work, [FastNoiseLite](https://github.com/Auburn/FastNoiseLite) (MIT) for one file and shaders. FastNoise2 does not promise equal bits across SIMD levels, so test that before sharing worlds between machines.
+**Wrap, do not write:** [FastNoise2](https://github.com/Auburn/FastNoise2) (MIT, SIMD, node graph) for bulk work, [FastNoiseLite](https://github.com/Auburn/FastNoiseLite) (MIT) for one file and shaders. FastNoise2 needs RTTI, so it gets its own package. It does not promise equal bits across SIMD levels, so test that before sharing worlds between machines.
 
 ## Textures and materials
 

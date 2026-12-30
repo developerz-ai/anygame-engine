@@ -36,7 +36,7 @@ Planned design as of 2026-12. Block names are targets.
 | **An error** | Code, message, `fix:`, docs page |
 | **A game** | Build files, icons in every size, store text draft, crash symbols, install packs |
 
-Others already work this way. [Unreal's header tool](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-header-tool-for-unreal-engine) reads marked C++ and writes reflection code. [Unity's netcode](https://docs.unity3d.com/Packages/com.unity.netcode@1.9/manual/testing/source-generators.html) generates its network serialisers while compiling. [World of Warcraft's servers](https://gdcvault.com/play/1017733/contactUs) use machine-written message code. God of War's team [wrote its own data language](https://victorstepanov.github.io/gdc2019-the-future-of-scene-description-on-god-of-war) that emits C++. These four were read as search extracts on 2026-12-30, not studied in full.
+Others already work this way. [Unreal's header tool](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-header-tool-for-unreal-engine) reads marked C++ and writes reflection code. [Unity's netcode](https://docs.unity3d.com/Packages/com.unity.netcode@1.9/manual/testing/source-generators.html) generates its network serialisers while compiling. [World of Warcraft's servers](https://gdcvault.com/play/1017733/contactUs) use machine-written message code. God of War's team [wrote its own data language](https://www.gdcvault.com/play/1026345/The-Future-of-Scene-Description) that emits C++. These four were read as search extracts on 2026-12-30, not studied in full.
 
 ## When it is generated
 
