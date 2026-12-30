@@ -4,13 +4,16 @@
 
 ## Build order
 
-1. RHI subset and `render2d`: sprite batcher, tilemaps, pixel-perfect camera.
-2. `physics2d.kinematic`, input with buffering, audio playback and buses.
-3. Lua VM plugin with quotas and schema-generated bindings.
-4. Retained UI and immediate-mode debug UI.
-5. Asset cooking, hot reload, and the [resource lifecycle](../idea/34-resource-lifecycle.md): on-demand loading, caching, eviction.
-6. `kit.platformer2d` with a small complete game.
-7. Android and iOS, with static linking on iOS.
+1. **Text look first:** a World drawn as characters, so games and bots run before any GPU work ([ladder, rung 0](../idea/52-graphics-ladder.md)).
+2. Lua VM plugin with quotas and schema-generated bindings.
+3. [Declaration layer](../idea/64-declare-the-game.md) v0: things, effects, rules, drawings. **Only after its [trial](../idea/64-declare-the-game.md#try-it-before-building-it) passes** ([open question 20](open-questions.md)).
+4. RHI subset and `render2d`: sprite batcher, tilemaps, pixel-perfect camera.
+5. `physics2d.kinematic`, input with buffering, audio playback and buses.
+6. Retained UI and immediate-mode debug UI.
+7. Asset cooking, hot reload, and the [resource lifecycle](../idea/34-resource-lifecycle.md): on-demand loading, caching, eviction. The [floor pack](../idea/57-smart-loading.md#1-something-is-always-there) and the [3D-to-sprite baker](../idea/59-assets-from-code.md).
+8. `ag dev` with consequences after each save ([commands](../idea/69-developer-experience.md)).
+9. `kit.platformer2d` with a small complete game, and the maze from [doc 64](../idea/64-declare-the-game.md) as a second sample.
+10. Android and iOS, with static linking on iOS.
 
 ## Exit checks
 
@@ -24,3 +27,8 @@
 - Eviction chaos mode runs the sample game with no crash or stale handle.
 - Memory returns to baseline after repeated level changes.
 - Script reload takes under 1 s and C++ module reload under 5 s.
+- `ag new` to a playable game takes under 60 s on a clean machine, with three files written and no question asked.
+- With every asset missing, the sample game still runs from labelled stand-ins.
+- Every generated or drawn level ships with the input log of a bot that finished it, and CI replays it.
+- `ag stats --levels` reports how much of each sample needs a function or C++.
+- A declared rule costs within 5 % of the same rule written in C++.

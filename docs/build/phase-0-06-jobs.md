@@ -59,4 +59,4 @@ Systems declare reads and writes, and the scheduler runs them in parallel on fib
 
 - **Owns exit check:** "Deterministic job mode gives identical checksums across repeated runs."
 - **Owns exit check:** "The kernel compiles to `wasm32` and passes its headless tests in thread-only mode, with no `mmap` or fibre dependency."
-- The guarantee is same-binary. Cross-platform checksums wait for the fixed-point or software-float module.
+- The guarantee is same-binary. Cross-platform checksums wait for the strict maths module ([decision 019](../decisions/019-controlled-floats-for-determinism.md)).

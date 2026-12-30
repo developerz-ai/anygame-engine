@@ -13,6 +13,7 @@ An agent can create, build, run, inspect and test a headless project using only 
 - [AI-first](../idea/12-ai-first.md): commands and structured errors.
 - [Agent dev cycle](../idea/18-agent-dev-cycle.md): loop, targets, output rules.
 - [Project organisation](../idea/24-project-organization.md): layout `ag new` creates.
+- [Developer experience](../idea/69-developer-experience.md): the command catalogue and the habits every command keeps.
 - [Architecture map](../idea/33-architecture-map.md): tools sit beside the runtime.
 
 ## Files to create or change

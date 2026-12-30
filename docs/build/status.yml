@@ -2,7 +2,7 @@
 # status: not_started | in_progress | blocked | complete
 project: anygame-engine
 stage: design
-last_updated: 2026-11-21
+last_updated: 2026-12-30
 current_focus: phase-0-01-build-ci-platform.md
 phases:
   - id: 0
