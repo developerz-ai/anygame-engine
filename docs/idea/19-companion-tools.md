@@ -2,12 +2,13 @@
 
 **Recommended, never required.** The engine has no dependency on any tool below. Each is an optional choice a game makes, and any alternative works through the same open boundary.
 
-Ultimate and ts23d are MIT-licensed developerz-ai projects built for coding agents. Kubeez is a paid hosted service. **Disclosure: developerz-ai works with Kubeez as a partner.** As of 2026-11.
+Ultimate, ts23d and Universal LSP are open-source developerz-ai projects built for coding agents: the first two are MIT, and Universal LSP's engine is Apache-2.0. Kubeez is a paid hosted service. **Disclosure: developerz-ai works with Kubeez as a partner.** As of 2026-11.
 
 | Need | Recommended | Boundary | Alternatives |
 |---|---|---|---|
 | Game website, accounts portal, admin, store pages, community | [Ultimate](https://github.com/developerz-ai/ultimate) | HTTP API | Any web stack |
 | 3D assets from code | [ts23d](https://github.com/developerz-ai/ts23d) | glTF/GLB files | Blender, DCC tools, asset stores, other generators |
+| Finding and changing code safely | [Universal LSP](https://github.com/developerz-ai/universal-lsp) (`ulsp`) | MCP, LSP, command line | clangd, any language server, `grep` |
 | Generated images and video | [Kubeez](https://kubeez.com) (partner) | Image and video files | Local GPU models, other hosted generators, human artists |
 
 ## 🥟 One toolchain with Bun
@@ -39,7 +40,7 @@ bunx create-ultimate mygame-web && cd mygame-web && bun run setup && bun run dev
 | Admin and moderation dashboards | Server authority, replay verification |
 | Purchase pages and webhooks | In-match state |
 
-Suggested defaults, yours to change:
+**How the bundle works, who owns which data, and what `ag add site` creates: [all in one](71-all-in-one.md#the-web-side-bundle-ultimate).** Suggested defaults, yours to change:
 
 - **Keep the simulation off the web path.** Game servers publish results asynchronously.
 - **One owner per fact.** Each table belongs to either the game backend or the web app. Share through an API.
@@ -58,20 +59,33 @@ bunx -p @developerz.ai/ts23d t3d build assets/<name>/<name>.ts
 bunx -p @developerz.ai/ts23d t3d review assets/<name>/<name>.ts
 ```
 
-| ts23d output | AnyGame use |
-|---|---|
-| GLB with three LODs | Mesh import and LOD selection |
-| Named moving pivots | Bind to ECS transforms, turrets, wheels, doors |
-| Shared trim-sheet material | Low draw counts and batching |
-| Deterministic bytes | Content-addressed cooking cache |
-| Contact sheet and hero render | Visual review with no human |
-| `T3D_*` codes with `fix:` | Passed through in agent-readable build errors |
+**Full pipeline, import contract, sprite baking and limits: [assets from code](59-assets-from-code.md).** In short:
 
-Suggested defaults, yours to change:
-
-- **Import through the normal glTF path.** No ts23d-specific code in the engine.
+- One recipe supplies three LODs, named moving parts, sockets, colliders, clips, icons and synthesised sound.
+- Output is standard glTF plus a `manifest.json`, so the engine holds no ts23d-specific code.
 - **An optional `ag` asset provider** may call it through the [generation hook](12-ai-first.md#the-interface), recording provenance per asset.
-- **Verify axes and scale at import.** ts23d recipes author in metres, Z up, +X front. The importer must apply a tested conversion.
+- Same recipe and seed give the same bytes, so the cook cache hits.
+
+## 🧭 Universal LSP: a map of the code for agents
+
+[`ulsp`](https://github.com/developerz-ai/universal-lsp) is one small program that indexes a project into a graph of its symbols and who uses them. An agent asks a question and gets the few lines that matter, instead of reading whole files. **Status by its own README: before 1.0.** C++ has deep support, while Luau and TOML have search and outline so far.
+
+| Question while building a game | Asks |
+|---|---|
+| Where is the wraith's speed used? | `ulsp search`, `relations` |
+| What breaks if I change this block? | `ulsp impact` |
+| Which tests does my change reach? | `ulsp affected`, used by `ag test --changed` |
+| Show me this symbol, not the file | `explore` over MCP |
+
+**How the two fit together:**
+
+| `ulsp` knows | `ag` knows |
+|---|---|
+| Files, symbols, calls, in C++, Luau and TypeScript | Things, rules, places, events, and what they compile to |
+
+`ag context` and `ag map` merge both when `ulsp` is present, and work from the game model alone when it is not. Suggested next step in that project, not promised here: a language plugin that understands `ag.thing`, `ag.rule` and the names inside them, so that "who uses `afraid`" crosses from Luau into tables, maps and C++. Its plugins are [Lua tables over a grammar](https://github.com/developerz-ai/universal-lsp/blob/main/docs/plugins/authoring.md), so no engine change is needed there.
+
+Its storage library, [graph-lite](https://github.com/developerz-ai/universal-lsp/tree/main/graph-lite) (MIT, C interface), is also a candidate for the cooker's dependency graph. It must win a comparison with a plain table first.
 
 ## 🎬 Kubeez: generated images and video
 
