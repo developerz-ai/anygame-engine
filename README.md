@@ -1,10 +1,20 @@
 # 🎮 AnyGame Engine
 
-> **We provide the building blocks for your game. We never stand between you and it.**
+> **The Linux for games: one open engine for any game.**
 >
-> A toolbox for your coding agent: a small kernel, replaceable blocks, and the know-how to use them.
+> A small kernel, replaceable blocks, and the know-how to use them. We never stand between you and your game.
 
-AnyGame is an open-source game engine design: a roughly 30k-line C++23 kernel plus a catalogue of replaceable modules. A game is a manifest that picks which modules to load, so a pixel-art platformer never pays for virtual geometry and an RTS never fights a variable-step loop.
+Linux is one kernel under phones, servers and supercomputers. AnyGame is designed to be that for games: **one engine under a maze on one screen, a MOBA, a huge RTS, an online world, and the game nobody has thought of yet.**
+
+| Any | From | To |
+|---|---|---|
+| [Genre and dimension](docs/idea/55-any-game-any-dimension.md) | Text, 2D, 2.5D | 3D, VR, and mixes of them |
+| [Look](docs/idea/52-graphics-ladder.md) | Glyphs and pixel art | Photoreal |
+| [Size](docs/idea/64-declare-the-game.md#huge-the-same-words) | One screen, one player, offline | A streamed world with thousands of players |
+| [Device](docs/idea/56-every-device.md) | Phone, handheld, browser | PC, console |
+| Maker | A first game with one agent | A studio with its own tools |
+
+It does this with a roughly 30k-line C++23 kernel plus a catalogue of replaceable modules. A game is a manifest that picks which modules to load, so a pixel-art platformer never pays for virtual geometry and an RTS never fights a variable-step loop.
 
 **Humans bring ideas. Coding agents build them.** AnyGame distils the best ideas from 30 years of game engines into primitives an agent can use to create any kind of next-gen 2D or 3D game, with every part pluggable, extendable and replaceable. Think [Ultimate](https://github.com/developerz-ai/ultimate), but for games.
 
@@ -12,7 +22,7 @@ AnyGame is an open-source game engine design: a roughly 30k-line C++23 kernel pl
 
 ## 🏆 The goal
 
-**To become the best game engine in the world for building with coding agents.** We have not earned that yet. We will measure it with real games, and publish the results.
+**To be for games what Linux is for computers: the engine under any game, on any device, that nobody can close.** And the best one in the world for building with coding agents. We have not earned either yet. We will [measure it with real games](docs/idea/63-linux-for-games.md#can-it-really-build-anything), and publish the results.
 
 ## 🧠 The idea
 
@@ -137,7 +147,8 @@ The whole journey, step by step: [all in one](docs/idea/71-all-in-one.md).
 - 🌍 **[Every great idea in games](docs/idea/72-every-great-idea.md)**, **[studio tricks](docs/idea/61-studio-tricks.md)**, **[the bookshelf](docs/idea/60-bookshelf.md)** and **[games that built their own engine](docs/idea/70-custom-engines.md):** what people already worked out.
 - 🌱 **[Procedural everything](docs/idea/54-procedural-everything.md)** and **[assets from code](docs/idea/59-assets-from-code.md):** content without a large team.
 - 🧠 **[Smart loading](docs/idea/57-smart-loading.md)** and **[optimisation playbook](docs/idea/58-optimization-playbook.md):** no waiting, no stutter.
-- 🐧 **[Linux for games](docs/idea/63-linux-for-games.md)** and the **[imagination lab](docs/idea/62-imagination-lab.md):** where this is going.
+- 🐧 **[Linux for games](docs/idea/63-linux-for-games.md):** what this engine is, and how we test "any game".
+- 🔭 **[Imagination lab](docs/idea/62-imagination-lab.md):** ideas no engine has shipped.
 - 💡 **[Idea](docs/idea/README.md):** the full architecture blueprint.
 - 🏗️ **[Build](docs/build/README.md):** the phased roadmap, with exit checks.
 - 🗺️ **[Architecture map](docs/idea/33-architecture-map.md):** layers and dependency rules on one page.

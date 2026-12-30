@@ -1,6 +1,6 @@
 # 💡 Idea
 
-The AnyGame architecture blueprint, one section per file. Blueprint date: 2026-11-21. This is the **why and what**. **For any game task, start at [best practices](43-best-practices.md).** To write a game, read [declare the game](64-declare-the-game.md). The order of work is in [../build/](../build/README.md).
+**One engine for any game: [the Linux for games](63-linux-for-games.md).** This is its architecture blueprint, one section per file. Blueprint date: 2026-11-21. This is the **why and what**. **For any game task, start at [best practices](43-best-practices.md).** To write a game, read [declare the game](64-declare-the-game.md). The order of work is in [../build/](../build/README.md).
 
 | # | Doc | Read before |
 |---|---|---|
@@ -66,7 +66,7 @@ The AnyGame architecture blueprint, one section per file. Blueprint date: 2026-1
 | 60 | [The bookshelf](60-bookshelf.md) | Finding which book solved a problem |
 | 61 | [Tricks from the best studios](61-studio-tricks.md) | Borrowing what great teams worked out, and patents to know |
 | 62 | [Imagination lab](62-imagination-lab.md) | New ideas, each with a first test and a reason to drop it |
-| 63 | [Linux for games](63-linux-for-games.md) | The long-term ambition: distributions, regressions, ownership |
+| 63 | [Linux for games](63-linux-for-games.md) | Anything. What the engine is, how "any game" is tested, distributions, the no-regressions rule |
 | 64 | [Declare the game](64-declare-the-game.md) | **Writing any game with the least code**, and online from one file |
 | 65 | [Patterns and generated code](65-patterns-and-generated-code.md) | Before writing code by hand: patterns, generators, compiler tricks |
 | 66 | [Maps, levels and scenes](66-maps-levels-scenes.md) | Building any place, from a drawing to a planet |

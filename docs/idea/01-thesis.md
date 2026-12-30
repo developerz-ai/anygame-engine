@@ -1,8 +1,10 @@
 # 🎯 1. Thesis
 
+**AnyGame is [the Linux for games](63-linux-for-games.md): one open engine for any game.** Any genre, look, size and device runs on the same small kernel.
+
 **Our objective: we provide the building blocks that help developers and their agents build their game. We never stand between them and it.** More blocks will come, and adding them must not change the architecture ([future-ready](22-future-ready.md)). When a design choice trades the developer's control for the engine's convenience, the developer's control wins.
 
-AnyGame is not one engine. It is a 30k-line kernel plus a catalogue of replaceable modules, and a game is a manifest that picks which modules to load.
+One engine can serve every game only if it decides almost nothing for them. So AnyGame is a 30k-line kernel plus a catalogue of replaceable modules, and a game is a manifest that picks which modules to load.
 
 Thirty years of engines show why. Every monolithic engine bakes in one answer to four questions, and each answer rules out whole genres:
 
@@ -15,7 +17,7 @@ Thirty years of engines show why. Every monolithic engine bakes in one answer to
 
 AnyGame bakes in none of them. The kernel knows about memory, jobs, data, reflection and plugins. Time, simulation model, authority and rendering are all modules behind versioned interfaces.
 
-The long-term ambition is to be [for games what Linux is for computers](63-linux-for-games.md), and the everyday promise is that [the user's AI writes as little as possible](64-declare-the-game.md).
+The everyday promise is that [the user's AI writes as little as possible](64-declare-the-game.md).
 
 ## Design rules
 

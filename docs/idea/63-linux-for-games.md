@@ -1,8 +1,17 @@
 # 🐧 63. Linux for games
 
-**The ambition: be for games what Linux is for computers.** One small core that runs on almost anything, thousands of parts anyone can write or swap, many distributions for different people, and no owner who can take it away. Nobody asks what Linux "is for". That is the goal here too.
+**AnyGame is one engine for any game, the way Linux is one kernel for any computer.** One small core that runs on almost anything, thousands of parts anyone can write or swap, many distributions for different people, and no owner who can take it away. Nobody asks what Linux "is for". Nobody should have to ask which games AnyGame is for.
 
-Linux earned that over 30 years, and AnyGame has no engine code yet. This page is the direction, and it names the parts of the idea we still have to build. As of 2026-12.
+**It is an engine, not an operating system.** Games made with it run on Linux, Windows, macOS, phones, consoles and in the browser ([platforms](30-platforms.md)).
+
+| Linux does not ask | AnyGame does not ask |
+|---|---|
+| Is this a phone or a supercomputer? | Is this one screen or a planet? [Seven dials](55-any-game-any-dimension.md) |
+| Which programs will you run? | Which genre? No genre is written into the kernel |
+| Which desktop do you like? | Which look? [Glyphs to photoreal](52-graphics-ladder.md) |
+| Who are you? | A first game or a studio, a person or an agent |
+
+Linux earned its place over 30 years, and AnyGame has no engine code yet. This page is what every other page is designed towards, and it names the parts still missing. As of 2026-12.
 
 ## The same shape
 
@@ -96,6 +105,8 @@ People do not switch engines for a feature list. They switch when the first hour
 | Years before desktops were easy | Playable game from the first command | People stay when the first hour works |
 
 ## Can it really build anything?
+
+**When a game cannot be built, the engine is wrong, not the game.** The missing extension point is a bug, and it is fixed for everyone.
 
 **"Anything" means no architectural wall, not no work.** The kernel must never be the reason a game cannot exist. Content, taste, time and money remain the team's side of the bargain ([thesis](01-thesis.md#what-any-game-honestly-means)).
 
