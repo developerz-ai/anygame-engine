@@ -50,26 +50,94 @@ Monolithic engines bake in one answer to four questions, and each answer rules o
 - 🙌 **Help, then get out of the way:** every kit, convention, gate and recommendation is a default your game can override.
 - 🛡️ **Fair play without ring-0:** server authority and server-side detection, no kernel anti-cheat.
 
-## 🔮 The target developer experience
+## ✍️ What writing a game looks like
 
-Planned, not yet implemented. A human opens a coding agent and says:
+> Planned syntax, not running yet. The [full design](docs/idea/64-declare-the-game.md) includes the evidence for and against it, and a test it must pass before we build it.
+
+**A whole arcade game.** You draw the level and say what matters. The engine supplies movement, input on every device, HUD, saves, menus, sound hooks, replays and tests.
+
+```lua
+ag.game "ember_maze" { kit = "maze", win = ag.none_left "ember" }
+
+ag.level "first_night" [[
+#############
+#*....#....*#
+#.##.....##.#
+#....#W#....#
+#.##.###.##.#
+#*....K....*#
+#############
+
+# wall   . ember   * lantern   K keeper   W wraith
+]]
+
+ag.thing "keeper" { player = 1, has = { lives = 3 } }
+ag.thing "wraith" { like = "hunter" }
+ag.effect "afraid" { speed = "x0.6", brain = "flee", tint = "#4060ff" }
+
+ag.rule { on = "keeper takes lantern", run = ag.give("wraith", "afraid", "6 s") }
+ag.rule { on = "keeper touches wraith",
+    when = ag.is("wraith", "afraid"), run = { ag.send_home "wraith", ag.score(200) },
+    otherwise = ag.lose "lives" }
+```
+
+**An online battle, five against five.** One file becomes both client and server. What a team cannot see is never sent.
+
+```lua
+ag.game "three_rivers" { kit = "moba", online = "orders", win = ag.destroyed "enemy_shrine" }
+
+ag.ability "undertow" {
+    aim  = "line 9 m", cost = { mana = 70 }, cooldown = "12 s",
+    hits = "enemies", stops_at = "first",
+    does = { ag.damage(80, "magic"), ag.pull "3 m", ag.give("target", "soaked", "2 s") },
+}
+```
+
+**Ask for the result, not the number.** Bots find the value, and it is written down for you to change.
+
+```lua
+ag.tune "wraith.speed" { between = { "6 tiles/s", "9 tiles/s" }, so_that = ag.win_rate("average_bot", 0.55) }
+```
+
+**Need more?** Write a Lua function in the same file. Need everything? Write C++ against the same data. [No step locks you in](docs/idea/64-declare-the-game.md#out-of-your-way).
+
+## 🔮 What working on it feels like
+
+Also planned. A person opens a coding agent and says:
 
 > build an arcade street racer with AnyGame
 
-The agent already has the playbooks, blocks and tricks. It builds an original playable slice, proves it with bots, and asks where to take it next ([how it works](docs/idea/26-one-prompt-to-game.md)). Under the hood:
+The agent already has the playbooks, blocks and tricks. It builds an original playable slice, proves it with bots, and asks where to take it next ([how it works](docs/idea/26-one-prompt-to-game.md)).
 
 ```console
-$ ag new mygame --kit platformer2d
-$ ag generate ability Dash
-$ ag test abilities::dash --headless
-  FAIL dash_crosses_gap: expected x >= 6.0, got 4.2
-       at game/abilities/dash.cpp:31  hint: Dash.distance (4.0) < gap width (6.0)
-$ ag query "Player.Transform, Player.Velocity" --at tick=120
+$ ag new ember_maze            # no questions. Three files, already playing
+$ ag dev                       # reloads on save, and tells you what your change did
+  wraith.speed 7.5 -> 8.5   wins 62 % -> 41 %   38 deaths at the east corridor, was 3
+$ ag holes                     # what is still missing
+$ ag verify                    # can this ship?
+$ ag add site                  # website, leaderboard and admin, with Ultimate
 ```
+
+## 📦 All in one, and nothing locked
+
+| In the box | Beside it, recommended and optional |
+|---|---|
+| Kernel, 2D and 3D, physics, sound, UI, AI, story, netcode, backend, bots, builds for every device | [Ultimate](https://github.com/developerz-ai/ultimate) for the website, accounts pages and admin |
+| [Any genre in 2D, 2.5D or 3D](docs/idea/55-any-game-any-dimension.md), [from text to photoreal](docs/idea/52-graphics-ladder.md) | [ts23d](https://github.com/developerz-ai/ts23d) for 3D models and sprites from code |
+| [Every command](docs/idea/69-developer-experience.md) an agent needs, with fixes in the errors | [Universal LSP](https://github.com/developerz-ai/universal-lsp) as a code map for agents |
+
+The whole journey, step by step: [all in one](docs/idea/71-all-in-one.md).
 
 ## 📚 Docs
 
 - 🏆 **[Best practices](docs/idea/43-best-practices.md):** start here. Every game dev task mapped to its guide and primitive.
+- ✍️ **[Declare the game](docs/idea/64-declare-the-game.md):** any game with the least code, small to huge, offline or online.
+- 🧭 **[Any game, any dimension](docs/idea/55-any-game-any-dimension.md)** and **[every device](docs/idea/56-every-device.md):** where to start for each genre and screen.
+- 🪜 **[Graphics ladder](docs/idea/52-graphics-ladder.md)** and **[look stack](docs/idea/53-look-stack.md):** how to look good on every machine.
+- 🌍 **[Every great idea in games](docs/idea/72-every-great-idea.md)**, **[studio tricks](docs/idea/61-studio-tricks.md)**, **[the bookshelf](docs/idea/60-bookshelf.md)** and **[games that built their own engine](docs/idea/70-custom-engines.md):** what people already worked out.
+- 🌱 **[Procedural everything](docs/idea/54-procedural-everything.md)** and **[assets from code](docs/idea/59-assets-from-code.md):** content without a large team.
+- 🧠 **[Smart loading](docs/idea/57-smart-loading.md)** and **[optimisation playbook](docs/idea/58-optimization-playbook.md):** no waiting, no stutter.
+- 🐧 **[Linux for games](docs/idea/63-linux-for-games.md)** and the **[imagination lab](docs/idea/62-imagination-lab.md):** where this is going.
 - 💡 **[Idea](docs/idea/README.md):** the full architecture blueprint.
 - 🏗️ **[Build](docs/build/README.md):** the phased roadmap, with exit checks.
 - 🗺️ **[Architecture map](docs/idea/33-architecture-map.md):** layers and dependency rules on one page.

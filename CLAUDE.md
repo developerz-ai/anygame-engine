@@ -41,6 +41,10 @@ C++: follow `docs/idea/29-cpp-decisions.md` first (decisions already made), then
 - `docs/decisions/` — hard-to-reverse choices and rejected options. Read before reopening one.
 - `docs/build/how-we-work.md` — project management. `docs/build/status.yml` is the only progress tracker.
 - `docs/idea/43-best-practices.md` — **start here for any game task**: maps each task and big decision to its doc and primitive.
+- `docs/idea/64-declare-the-game.md` — how a game is written: the least code possible, small to huge, offline or online, with a way out at every step. Proposed, and tested before it is built.
+- `docs/idea/69-developer-experience.md` — owns every `ag` command name and the habits all commands keep. Add a command there first.
+- `docs/idea/52-graphics-ladder.md`, `53-look-stack.md`, `55-any-game-any-dimension.md`, `56-every-device.md` — looks, genres and devices.
+- `docs/idea/63-linux-for-games.md` — the long-term ambition, and the rule that an update never breaks a game.
 - `docs/build/open-questions.md` — unresolved conflicts. Check before relying on a contested point.
 - `.claude/commands/` — `/planx` (plan a build slice), `/feature` (write and ship docs).
 

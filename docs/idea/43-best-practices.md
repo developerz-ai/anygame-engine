@@ -7,21 +7,31 @@
 | Task | Read | Then use |
 |---|---|---|
 | Turn an idea into a plan | [One prompt to a game](26-one-prompt-to-game.md), [idea to distribution](25-idea-to-distribution.md) | `ag new`, a kit |
+| Find or mix a mechanic | [Every great idea in games](72-every-great-idea.md) | `ag idea` |
+| Write a game with the least code | [Declare the game](64-declare-the-game.md) | Kinds, verbs, `ag add` |
+| Start a genre I have not made before | [Any game, any dimension](55-any-game-any-dimension.md) | Nearest shape, then its kit |
 | Design the game or a level | [Game and level design](41-game-and-level-design.md) | Bots, balance sims |
+| Build a map, level or zone | [Maps, levels and scenes](66-maps-levels-scenes.md) | Drawings, places, `must` |
+| Generate content | [Procedural everything](54-procedural-everything.md) | `pcg.*`, seeds |
+| Make models or sprites from code | [Assets from code](59-assets-from-code.md) | ts23d recipes, sprite baker |
+| Tell a story with scenes or video | [Cutscenes and video](67-cutscenes-and-video.md) | `sequencer`, `video` |
 | Organise the project | [Project organisation](24-project-organization.md) | Default layout |
 | Find an existing block | [Primitives](23-primitives.md) | `ag find` |
-| Solve a known problem | [Thirty years of tricks](20-tricks-30-years.md) | Symptom finder |
+| Solve a known problem | [Thirty years of tricks](20-tricks-30-years.md), [studio tricks](61-studio-tricks.md), [the bookshelf](60-bookshelf.md) | Symptom finder |
+| Pick a pattern, or avoid writing code | [Patterns and generated code](65-patterns-and-generated-code.md) | `ag generate` |
 | Add NPCs or enemies | [NPCs and AI](36-npcs-and-ai.md) | `ai.*` blocks |
 | Add abilities, items, quests, progression | [Gameplay mechanics](37-gameplay-mechanics.md) | `gameplay.*` blocks |
 | Add collision, vehicles, ragdolls | [Physics](38-physics.md) | `physics.*` adapters |
 | Make it feel good | [Animation, camera and feel](39-animation-camera-feel.md) | `anim.*`, `camera`, `input` |
 | Add sound and music | [Audio](40-audio.md) | `audio` |
 | Build menus, HUD, settings | [UX, accessibility, localisation](42-ux-accessibility-localization.md) | `ui`, `l10n`, `accessibility` |
+| Choose how it looks | [Graphics ladder](52-graphics-ladder.md), [look stack](53-look-stack.md) | Rungs, look packages |
 | Render it | [Rendering](06-rendering.md), [next-gen techniques](17-next-gen-techniques.md) | Render graph |
 | Offer pixel art, retro or several looks | [Visual modes](44-visual-modes.md) | Render presets, look packages |
-| Use threads safely | [Concurrency](45-concurrency.md) | Job graph |
+| Use threads safely | [Concurrency](45-concurrency.md), [every core and GPU](68-cpu-and-gpu-friendly.md) | Job graph |
 | Scale servers or build an MMO | [Distributed servers](46-distributed-servers.md) | Zones, fleet, replication layer |
 | Build a large world | [World](07-world.md), [load, cache, unload](34-resource-lifecycle.md) | `world.*` |
+| Remove waiting and stutter | [Smart loading](57-smart-loading.md) | Floor pack, `ag stream plan` |
 | Build a single-player or offline game | [Single-player, local and offline](49-single-player-offline.md) | Local World, saves |
 | Add multiplayer | [Client and server models](35-client-server-models.md), [online stack](09-online.md) | `net.*`, backend |
 | Add layers, rejoin, replays or spectators | [Layers, rejoin, replay, spectate](47-layers-rejoin-replay-spectate.md) | World copies, recorder, relay |
@@ -32,8 +42,11 @@
 | Speed up a hot path | [CPU, cache, SIMD, layout](50-cpu-cache-simd-layout.md) | `perf`, Highway |
 | Use a proven engine trick | [Veteran C++ tricks](51-veteran-cpp-tricks.md) | Kernel containers |
 | Choose a library or profiler | [Libraries and profilers](28-libraries-and-profilers.md) | One default per need |
-| Make it fast and small | [Small and fast](21-small-and-fast.md), [quality bar](32-quality-bar.md) | `ag profile` |
-| Port to a platform | [Platforms](30-platforms.md) | `platform.*` |
+| Make it fast and small | [Optimisation playbook](58-optimization-playbook.md), [small and fast](21-small-and-fast.md), [quality bar](32-quality-bar.md) | `ag profile` |
+| Use my own simulation or renderer | [Games that built their own engine](70-custom-engines.md), [extending](05-extending.md) | Bring your own core |
+| Find a command | [Developer experience](69-developer-experience.md) | `ag --help` |
+| Port to a platform | [Every device](56-every-device.md), [platforms](30-platforms.md) | `platform.*`, `ag port` |
+| Add a website, accounts pages or admin | [All in one](71-all-in-one.md), [companion tools](19-companion-tools.md) | `ag add site`, Ultimate |
 | Ship and operate | [Idea to distribution](25-idea-to-distribution.md) | `ag publish` |
 
 ## The big decisions come with primitives
@@ -43,6 +56,7 @@
 | Big decision | Primitive provided | Default | Guidance |
 |---|---|---|---|
 | How does time work? | `loop.*` | Chosen by the kit | [Kernel](04-kernel.md) |
+| How is the game written? | Kinds, verbs, functions, blocks | Declared, with a way out at each step | [Declare the game](64-declare-the-game.md) |
 | How is state stored? | ECS, components, handles | Archetype ECS | [Kernel](04-kernel.md) |
 | How is memory managed? | Arenas, pools, tagged heaps | By lifetime | [C++ decisions](29-cpp-decisions.md) |
 | How do we use all the cores? | Job graph, workers | Declared reads and writes | [Concurrency](45-concurrency.md) |
@@ -51,7 +65,7 @@
 | How does it scale? | Zones, instances, hand-off, fleet | Smallest step that fits | [Distributed servers](46-distributed-servers.md) |
 | How is data saved? | `persist`, migrations, snapshots | Versioned schemas | [Online stack](09-online.md) |
 | How does content load? | Resource lifecycle | On demand, with fallbacks | [Load, cache, unload](34-resource-lifecycle.md) |
-| How should it look? | Render presets, looks | Chosen by the game | [Visual modes](44-visual-modes.md) |
+| How should it look? | Rungs, render presets, looks | Rung 3 for 2D, 6 for 3D | [Graphics ladder](52-graphics-ladder.md), [visual modes](44-visual-modes.md) |
 | How do NPCs think? | FSM, BT, utility, planners | Simplest that works | [NPCs and AI](36-npcs-and-ai.md) |
 | How do mechanics work? | Attributes, effects, abilities | Data-driven | [Gameplay mechanics](37-gameplay-mechanics.md) |
 | Which physics? | Physics ports and adapters | Kinematic, then a wrapped solver | [Physics](38-physics.md) |

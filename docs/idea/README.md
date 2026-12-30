@@ -1,6 +1,6 @@
 # 💡 Idea
 
-The AnyGame architecture blueprint, one section per file. Blueprint date: 2026-11-21. This is the **why and what**. **For any game task, start at [best practices](43-best-practices.md).** The order of work is in [../build/](../build/README.md).
+The AnyGame architecture blueprint, one section per file. Blueprint date: 2026-11-21. This is the **why and what**. **For any game task, start at [best practices](43-best-practices.md).** To write a game, read [declare the game](64-declare-the-game.md). The order of work is in [../build/](../build/README.md).
 
 | # | Doc | Read before |
 |---|---|---|
@@ -55,4 +55,25 @@ The AnyGame architecture blueprint, one section per file. Blueprint date: 2026-1
 | 49 | [Single-player, local and offline](49-single-player-offline.md) | Offline games, saves, split-screen, optional online |
 | 50 | [CPU, cache, SIMD, memory layout](50-cpu-cache-simd-layout.md) | Any hot path: data layout, cache use, vectorisation |
 | 51 | [Veteran C++ tricks](51-veteran-cpp-tricks.md) | Proven engine techniques, with when not to use them |
+| 52 | [Graphics ladder](52-graphics-ladder.md) | Choosing how a game looks, from text and pixels to photoreal |
+| 53 | [The look stack](53-look-stack.md) | Noise, materials, sky, shadows, reflections, volumetrics, blur, grading |
+| 54 | [Procedural everything](54-procedural-everything.md) | Generating anything: textures, terrain, levels, stories, items |
+| 55 | [Any game, any dimension](55-any-game-any-dimension.md) | Starting any genre in 2D, 2.5D or 3D |
+| 56 | [Every device](56-every-device.md) | Phones, handhelds, consoles, TV, headsets, browser, old machines |
+| 57 | [Smart loading](57-smart-loading.md) | Prediction, first start, streaming, shader stutter |
+| 58 | [Optimisation playbook](58-optimization-playbook.md) | Making something faster, huge armies, crowded online worlds |
+| 59 | [Assets from code](59-assets-from-code.md) | Making 3D assets and sprites with ts23d recipes |
+| 60 | [The bookshelf](60-bookshelf.md) | Finding which book solved a problem |
+| 61 | [Tricks from the best studios](61-studio-tricks.md) | Borrowing what great teams worked out, and patents to know |
+| 62 | [Imagination lab](62-imagination-lab.md) | New ideas, each with a first test and a reason to drop it |
+| 63 | [Linux for games](63-linux-for-games.md) | The long-term ambition: distributions, regressions, ownership |
+| 64 | [Declare the game](64-declare-the-game.md) | **Writing any game with the least code**, and online from one file |
+| 65 | [Patterns and generated code](65-patterns-and-generated-code.md) | Before writing code by hand: patterns, generators, compiler tricks |
+| 66 | [Maps, levels and scenes](66-maps-levels-scenes.md) | Building any place, from a drawing to a planet |
+| 67 | [Cutscenes and video](67-cutscenes-and-video.md) | Staged scenes, dialogue, cameras, video files |
+| 68 | [Friendly to every core and GPU](68-cpu-and-gpu-friendly.md) | One whole frame: threads, async, arenas, GPU queues |
+| 69 | [Developer experience](69-developer-experience.md) | Every `ag` command, its habits, and project scripts |
+| 70 | [Games that built their own engine](70-custom-engines.md) | Replacing the core of the engine, and what those teams learned |
+| 71 | [All in one package](71-all-in-one.md) | Seeing the whole journey, or adding a website, accounts and admin |
+| 72 | [Every great idea in games](72-every-great-idea.md) | Finding a mechanic, or mixing two |
 | | [Sources](sources.md) | Checking a claim |
