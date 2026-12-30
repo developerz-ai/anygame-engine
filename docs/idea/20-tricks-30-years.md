@@ -8,6 +8,8 @@ Every trick is an optional tool. A game picks what it wants, ignores the rest, a
 
 Elsewhere: [large-scale combat](15-large-scale-combat.md) · [C++23, memory and tooling](16-cpp23-craft.md) · [current rendering and libraries](17-next-gen-techniques.md).
 
+More tricks by source: [the best studios](61-studio-tricks.md), [the bookshelf](60-bookshelf.md), [look](53-look-stack.md), [loading](57-smart-loading.md), [optimisation](58-optimization-playbook.md).
+
 ## 🧭 Find your problem
 
 | Symptom | Go to |
@@ -67,7 +69,7 @@ Most tricks below are one of these eight moves.
 | Interior mapping | [Ray-cast fake rooms in the shader](https://www.gamedeveloper.com/programming/interior-mapping-rendering-real-rooms-without-geometry) | City windows; no real geometry | van Dongen, 2008 | `render.material` |
 | Fake volumetric cones | Additive meshes shaped like light shafts | Cheap god rays | Common | `vfx` |
 | Screen-space god rays | Radial blur from the sun | Cheap; fails off-screen | Common | `render.post` |
-| Planar reflection | Render the scene mirrored once | Flat water and floors; doubles draw cost | Common | `render.reflection` |
+| Planar reflection | Render the scene mirrored once | Flat water and floors; doubles draw cost, and a lower resolution does not fix that | Common | `render.reflection` |
 | Parallax-corrected cubemap | Intersect reflection ray with a proxy box | Indoor reflections | Lagarde, 2012 | `render.reflection` |
 | Fog as draw distance | Fade to fog before the far plane | Hides pop-in, weak hardware | Silent Hill commonly cited | `render.atmosphere` |
 | Loading corridor | Squeeze, elevator or slow door hides streaming | No loading screens | Mass Effect elevators commonly cited | `world.stream` |
@@ -118,8 +120,8 @@ Most tricks below are one of these eight moves.
 | Clustered shading | [Bin lights in 3D view clusters](https://research.chalmers.se/en/publication/161725) | Default for many lights | Olsson et al., 2012 | `render.clustered` |
 | Physically based shading | [Energy-aware, measured material model](https://cgvr.cs.uni-bremen.de/teaching/cg_literatur/Physically-Based%20Shading%20at%20Disney%20-%20Ken%20Burley,%202012,%20v3.pdf) | Consistent art under any light | Burley, 2012 | `render.material` |
 | Split-sum IBL | [Pre-filter environment plus a BRDF LUT](https://cgvr.informatik.uni-bremen.de/teaching/cg_literatur/Brian%20Karis%20-%20Real%20Shading%20in%20Unreal%20Engine%204,%202013%20Siggraph%20Course.pdf) | Real-time image-based lighting | Karis, 2013 | `render.material` |
-| Filmic tonemapping | Roll off highlights with a film curve | HDR to display | Hable curve; ACES | `render.post` |
-| Colour-grade LUT | Apply a 3D colour table | Art-directed look, nearly free | Universal | `render.post` |
+| Filmic tonemapping | Roll off highlights with a film curve | HDR to display. [Which one to choose](53-look-stack.md) | Hable curve; ACES 1 | `render.post` |
+| Colour-grade LUT | Apply a 3D colour table | Art-directed look, nearly free. Apply it before the display curve, or it breaks on HDR screens | Universal | `render.post` |
 | Auto exposure | Adapt to scene luminance histogram | HDR scenes | Common | `render.post` |
 | Blob shadow | Dark decal under a character | Mobile, stylised, platformers | Universal | `render.shadows` |
 | Planar projected shadow | Flatten mesh onto the ground | Single flat floor | Common | `render.shadows` |
@@ -152,8 +154,8 @@ Most tricks below are one of these eight moves.
 | Half-res particles | Composite transparency from a small target | Overdraw spikes | Common | `vfx` |
 | Blue-noise dithering | Error looks like fine grain | Gradients, stochastic effects | Christoph Peters' textures | `render.post` |
 | Interleaved gradient noise | Cheap per-pixel noise formula | Short sample counts | Jimenez, 2014 | `render.post` |
-| Output dithering | Add noise before 8-bit output | Stops sky banding | Common | `render.post` |
-| Integer scaling | Scale pixel art by whole numbers | Crisp 2D | Universal in pixel art | `render2d` |
+| Output dithering | Add [triangular noise](https://loopit.dk/banding_in_games.pdf) before every rounded target, not only the last | Stops sky banding | Playdead | `render.post` |
+| Integer scaling | Scale pixel art by whole numbers | Crisp 2D. A shader that blends only at edges allows other sizes | Common in pixel art | `render2d` |
 | Sub-pixel camera | Render at native size, offset final blit | Smooth pixel-art scrolling | Common | `render2d` |
 | Palette swap | Index colours through a lookup texture | Variants, damage flashes | Decades of 2D | `render2d` |
 
@@ -204,7 +206,7 @@ Allocator and sanitizer detail: [C++23 craft](16-cpp23-craft.md).
 | Relative pointers | Store offsets instead of addresses | Relocatable data | Common | `assets.format` |
 | Pack files | Combine assets into one indexed archive | Fewer seeks | Quake PAK and later | `assets.pack` |
 | Disc-order layout | Place co-used assets adjacently | Spinning media | Console era | `assets.pack` |
-| Duplicate data on disc | Trade size for fewer seeks | HDD only, avoid on SSD | Common | `assets.pack` |
+| Duplicate data on disc | Trade size for fewer seeks | Only after measuring, even on HDD. [Helldivers 2 removed 85 % with little loss](57-smart-loading.md#4-do-not-load-it-at-all) | Common | `assets.pack` |
 | Texture block compression | GPU-readable compressed formats | All textures | BCn, ASTC | `assets.cook` |
 | Mip streaming | Load only needed resolution | Open worlds | Universal | `world.stream` |
 | Virtual texturing | Page texture tiles on demand | Huge unique detail | id's Rage | `render.texture` |
@@ -241,7 +243,7 @@ Allocator and sanitizer detail: [C++23 craft](16-cpp23-craft.md).
 | Max depenetration speed | Cap how fast overlaps resolve | Stops objects launching | Common | `physics.solver` |
 | Physics LOD | Simplify or freeze far bodies | Crowded worlds | Common | `sim.lod` |
 | Prebaked destruction | Fracture offline, play at runtime | Cinematic collapse | Common | `physics.destruction` |
-| Belt segments | Simulate a line as one unit | Factory games | Factorio dev blogs | `sim.batch` |
+| Belt segments | [Store the gaps, so a moving line changes two numbers](https://www.factorio.com/blog/post/fff-176) | Factory games | Factorio | `sim.batch` |
 
 ## 🏃 Animation
 
@@ -435,14 +437,14 @@ Large-battle specifics: [large-scale combat](15-large-scale-combat.md).
 | Delayed damage bar | Ghost bar drains behind real health | Readable burst damage | Fighting games | `ui.hud` |
 | Diegetic HUD | Put information in the world | Immersion | Dead Space | `ui.hud` |
 | Directional hit marker | Show where damage came from | Shooters | Universal | `ui.hud` |
-| Context ping | One button marks and communicates | Team play with no voice | Apex Legends | `social.comms` |
+| Context ping | One button marks and communicates | Team play with no voice. [Patented, and pledged free with conditions](61-studio-tricks.md#patents-to-know-about) | Apex Legends | `social.comms` |
 | Dynamic input glyphs | Swap icons to the active device | Any controller support | Common | `input` |
 | Safe zones | Keep UI away from screen edges | TV, phones | Platform requirement | `ui` |
 | Pseudo-localisation | Fake long accented strings in dev | Finds layout bugs early | Common | `l10n` |
 | Controller focus graph | Auto-navigate focus by layout | Console UI | Common | `ui` |
 | Optimistic UI | Show action instantly, reconcile later | Menus over network | Common | `ui` |
 | Real progress reporting | Weight progress bars by actual work | Loading | Common | `boot` |
-| Playable loading | Mini-game or free movement while loading | Long loads | Commonly cited Namco patent history | `boot` |
+| Playable loading | Mini-game or free movement while loading | Long loads. [The patent expired in 2015](https://patents.google.com/patent/US5718632A/en) | Namco | `boot` |
 
 ## 🚢 Production and shipping
 
@@ -466,7 +468,7 @@ Agent-specific loop: [agent dev cycle](18-agent-dev-cycle.md).
 | Content-addressed cook | Hash inputs, reuse results | Fast incremental builds | Modern pipelines | `assets.cook` |
 | Patch-friendly layout | Stable, content-defined chunks | Smaller updates | Modern live games | `assets.pack` |
 | Heatmaps | Log deaths and paths to a map | Level balance | Halo 3 commonly cited | `telemetry` |
-| Automated playthroughs | Bots run levels each build | Regression | Sea of Thieves test talk | `testing` |
+| Automated playthroughs | Bots run levels each build | Regression, difficulty | [King's bots trained on real play](https://www.gwern.net/doc/reinforcement-learning/imitation-learning/2018-gudmundsson.pdf) | `testing` |
 | Screenshot regression | Compare captures with a threshold | Render changes | Common | `testing` |
 | Soak test | Run for hours looking for leaks | Pre-ship | Universal | `testing` |
 | Feature flags | Toggle features remotely | Live ops | Universal | `liveops` |
@@ -482,7 +484,7 @@ Agent-specific loop: [agent dev cycle](18-agent-dev-cycle.md).
 | Mario clouds and bushes | Widely reported to share one sprite with a palette swap | Reuse is invisible when context changes |
 | Silent Hill fog | Commonly cited as draw-distance cover that became the mood | Make the limitation part of the art |
 | Wing Commander exit crash | Widely reported: a memory error at exit was reworded into a thank-you message | Know when a harmless bug can ship, then fix it properly |
-| Fallout 3 train hat | Widely reported: a moving train was an NPC wearing it as a hat | A strange hack that ships beats an ideal system that does not |
+| Fallout 3's train | [The player wears the train as an arm item](https://www.pcgamer.com/heres-whats-happening-inside-fallout-3s-metro-train/) while the camera moves. The popular story about a character with a train hat is wrong | A strange hack that ships beats an ideal system that does not |
 | F.E.A.R. squad talk | [A three-state FSM plus planning read as coordinated tactics](https://pages.cs.wisc.edu/~dyer/cs540/handouts/gdc2006_orkin_jeff_fear.pdf) | Perceived intelligence beats actual intelligence |
 | Elite's galaxies | Commonly cited: galaxies generated from seeds in tiny memory | Store the recipe, not the output |
 
