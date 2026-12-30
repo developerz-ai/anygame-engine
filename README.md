@@ -1,6 +1,6 @@
 # 🎮 AnyGame Engine
 
-> **The Linux for games: one open engine for any game.**
+> **The kernel for games: one open engine for any game.**
 >
 > A small kernel, replaceable blocks, and the know-how to use them. We never stand between you and your game.
 
@@ -22,7 +22,7 @@ It does this with a roughly 30k-line C++23 kernel plus a catalogue of replaceabl
 
 ## 🏆 The goal
 
-**To be for games what Linux is for computers: the engine under any game, on any device, that nobody can close.** And the best one in the world for building with coding agents. We have not earned either yet. We will [measure it with real games](docs/idea/63-linux-for-games.md#can-it-really-build-anything), and publish the results.
+**To be for games what Linux is for computers: the engine under any game, on any device, that nobody can close.** And the best one in the world for building with coding agents. We have not earned either yet. We will [measure it with real games](docs/idea/63-kernel-for-games.md#can-it-really-build-anything), and publish the results.
 
 ## 🧠 The idea
 
@@ -147,7 +147,7 @@ The whole journey, step by step: [all in one](docs/idea/71-all-in-one.md).
 - 🌍 **[Every great idea in games](docs/idea/72-every-great-idea.md)**, **[studio tricks](docs/idea/61-studio-tricks.md)**, **[the bookshelf](docs/idea/60-bookshelf.md)** and **[games that built their own engine](docs/idea/70-custom-engines.md):** what people already worked out.
 - 🌱 **[Procedural everything](docs/idea/54-procedural-everything.md)** and **[assets from code](docs/idea/59-assets-from-code.md):** content without a large team.
 - 🧠 **[Smart loading](docs/idea/57-smart-loading.md)** and **[optimisation playbook](docs/idea/58-optimization-playbook.md):** no waiting, no stutter.
-- 🐧 **[Linux for games](docs/idea/63-linux-for-games.md):** what this engine is, and how we test "any game".
+- 🧬 **[The kernel for games](docs/idea/63-kernel-for-games.md):** what this engine is, and how we test "any game".
 - 🔭 **[Imagination lab](docs/idea/62-imagination-lab.md):** ideas no engine has shipped.
 - 💡 **[Idea](docs/idea/README.md):** the full architecture blueprint.
 - 🏗️ **[Build](docs/build/README.md):** the phased roadmap, with exit checks.

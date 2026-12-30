@@ -1,6 +1,6 @@
 # 🎯 1. Thesis
 
-**AnyGame is [the Linux for games](63-linux-for-games.md): one open engine for any game.** Any genre, look, size and device runs on the same small kernel.
+**AnyGame is [the kernel for games](63-kernel-for-games.md): one open engine for any game.** Any genre, look, size and device runs on the same small kernel.
 
 **Our objective: we provide the building blocks that help developers and their agents build their game. We never stand between them and it.** More blocks will come, and adding them must not change the architecture ([future-ready](22-future-ready.md)). When a design choice trades the developer's control for the engine's convenience, the developer's control wins.
 
