@@ -1,6 +1,6 @@
 # 💻 30. Platform playbook: Linux, Windows, macOS, Android, iPhone, browser
 
-**One project, six targets: five native plus the browser.** Game code never touches an OS API. The `platform.*` and `rhi` ports hide the differences, and this page tells an agent what is different when it must care.
+**One project, six targets: five native plus the browser.** Device classes, consoles, handhelds, headsets, TVs and store rules are in [every device](56-every-device.md). Game code never touches an OS API. The `platform.*` and `rhi` ports hide the differences, and this page tells an agent what is different when it must care.
 
 Store and OS rules change, so re-check linked pages before a release. Rules with a link were checked on 2026-11-21 from search extracts of official pages. Unlinked entries are recalled and need confirming on real hardware. **None of this has run in AnyGame yet.**
 
@@ -13,7 +13,7 @@ Store and OS rules change, so re-check linked pages before a release. Rules with
 | Plugin linking | Shared in dev and ship | DLL in dev and ship | Signed dylib | Shared library in the app | **Static** in shipping |
 | Virtual memory | `mmap` | `VirtualAlloc` | `mmap` | `mmap` | `mmap`, tight limits |
 | Page size | 4 KB, can vary | 4 KB | **16 KB on Apple Silicon** | 4 KB or **16 KB** | **16 KB** |
-| Async I/O | `io_uring`, thread fallback | IoRing, DirectStorage, IOCP | Dispatch I/O | Thread pool | Dispatch I/O |
+| Async I/O | Thread pool, `io_uring` when a run-time probe allows it | IoRing, DirectStorage, IOCP | Dispatch I/O | Thread pool | Dispatch I/O |
 | Script VM | JIT allowed | JIT allowed | JIT with entitlement | JIT possible | **Interpreter or AOT** |
 | Memory sanitizer | ASan, TSan, UBSan, MSan | **ASan only on MSVC** | ASan, TSan, UBSan | **HWASan** | ASan, TSan, UBSan |
 | CPU profiler | `perf`, Tracy | WPA, Tracy | Instruments, Tracy | Simpleperf, Perfetto | Instruments |
@@ -98,6 +98,7 @@ Store and OS rules change, so re-check linked pages before a release. Rules with
 | Background | Stop all GPU work when backgrounded. Save state first |
 | Thermal | Read thermal state and lower resolution or frame rate |
 | UI | Safe areas, notch and Dynamic Island, touch controls, game controller support |
+| Window size | **Can change at any time.** [Apps built with the iOS 27 SDK can no longer opt out of resizing](56-every-device.md) |
 | Frame rate | Support ProMotion and low power mode |
 | Ship | TestFlight, then App Store. Check regional store rules |
 
@@ -115,7 +116,7 @@ Support changes quickly. Feature-detect at startup, and never select by browser 
 | **Fibres** | [Emscripten fibres require Asyncify](https://emscripten.org/docs/api_reference/fiber.h.html), which grows code. Default to the **thread-only job mode** on web |
 | Main thread | Must never block. Run the simulation in a worker and yield to the browser each frame |
 | **Memory** | One linear heap in 64 KB pages. No reserve-and-commit, so arenas take fixed blocks from a page allocator |
-| Address space | `wasm32` by default. [Memory64 support was uneven](https://platform.uno/blog/state-of-webassembly-2024-2025/) as of the last check, so do not depend on it |
+| Address space | `wasm32` by default. [Memory64 now ships in all three browser engines](https://webassembly.org/features/), Safari from 27.3. Do not depend on it until older versions fade |
 | Plugins | Static link, like iOS. Scripts and data load at runtime |
 | Script VM | Interpreter. No JIT inside WebAssembly |
 | Exceptions | Off, matching runtime rules |

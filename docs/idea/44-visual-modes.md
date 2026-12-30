@@ -74,7 +74,9 @@ fallback = "remaster"
 | Terminal and ASCII | `ascii` | Glyph grid as the framebuffer |
 | Toon and hand-drawn | `toon` | Outlines, ramp shading, animation on twos |
 
-Every preset is a render-graph preset, so a game can mix them or write its own.
+Most presets are render-graph presets, so a game can mix them or write its own. **Three are not: ray-cast, sector and voxel worlds need their own map data and collision,** so they are a choice of world and cannot be switched like a look ([dimensions](55-any-game-any-dimension.md)).
+
+A look may also never change the projection when the camera is part of the rules, as in games where turning the view changes what you can walk on.
 
 | Building block | What it does |
 |---|---|
