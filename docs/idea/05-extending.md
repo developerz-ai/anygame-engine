@@ -67,11 +67,13 @@ use = "postgres"
 | `render.upscale` | DLSS, FSR, XeSS, MetalFX, spatial |
 | `physics2d`, `physics3d` | Built-in kinematic, Box2D, Jolt, in-house |
 | `audio` | miniaudio, Steam Audio, vendor middleware |
-| `script` | Luau, C#, Wren, AngelScript, WASM |
+| `script` | Luau, C#, AngelScript, WebAssembly |
 | `net.transport` | UDP, GameNetworkingSockets, WebTransport, platform relays |
 | `persist`, `cache`, `events`, `jobs` | Postgres, SQLite, Redis-protocol, NATS, Kafka |
 | `identity`, `commerce`, `platform.services` | Steam, PSN, Xbox, Apple, Google, a game's own |
-| `asset.import` | glTF, USD, Tiled, LDtk |
+| `asset.import` | glTF, FBX, USD, Tiled, LDtk |
+| `text`, `ui` | HarfBuzz with SheenBidi, RmlUi, a game's own |
+| `video`, `crash`, `crypto` | dav1d or the system's decoder, Sentry Native, libsodium |
 | `asset.generate` | ts23d, Kubeez, local GPU models, any provider |
 | `ai.llm` | On-device or hosted providers |
 | `telemetry` | OpenTelemetry, any collector |

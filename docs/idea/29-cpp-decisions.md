@@ -66,7 +66,7 @@ Ordered by how much they usually matter.
 | Reference across frames, modules or network | Handle |
 | Closed set of variants | `enum` + `switch`, or `std::variant` |
 | Open set across plugins | Registered C function table |
-| Non-copyable callback | `std::move_only_function`, never in hot loops |
+| Non-copyable callback | Kernel function reference or job struct. `std::move_only_function` is [missing in libc++](28-libraries-and-profilers.md#-when-the-standard-library-is-enough), so browser and Apple builds fail |
 | Hot callback | Template parameter or function pointer plus context |
 | Compile-time table | `constexpr` |
 | Assets, entity types and names | Hashed ID at runtime, readable string in debug |

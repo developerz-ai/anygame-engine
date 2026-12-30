@@ -8,7 +8,7 @@ Modding is not a feature added later: a mod is a package, loaded by the same mec
 |---|---|---|---|
 | Native | C++23 engine modules (plugins) | Full speed, hot-reloadable | Engine modules, performance-critical gameplay |
 | Declared | Kinds and verbs inside Luau, compiled to native systems ([declare the game](64-declare-the-game.md)) | Native C++, in batches | Most of a game |
-| Script | Lua (Luau-style typed dialect) by default; the VM is a plugin, so C#, Wren, AngelScript or WASM can be added | Sandboxed VM with CPU and memory quotas | Gameplay logic, UI, mods, map scripts |
+| Script | Lua (Luau-style typed dialect) by default; the VM is a plugin, so C#, AngelScript or WebAssembly can be added | Sandboxed VM with CPU and memory quotas | Gameplay logic, UI, mods, map scripts |
 | Visual | Not in the core. Graphs (abilities, AI, quests) are text assets with schemas | Same VM | Agents write the text directly; a node UI can exist as a community package |
 | Data | Text assets with schemas | No code | Balancing, items, units, dialogue |
 

@@ -136,9 +136,10 @@ Wrap by default. Each row sits behind an AnyGame interface so it can be replaced
 | Domain | Library | License | Latest / activity | Decision |
 |---|---|---|---|---|
 | 3D physics | [Jolt](https://github.com/jrouwe/JoltPhysics) | MIT | v5.7.0, 2026-11 | **Wrap**, default |
-| 3D physics, alt | [PhysX](https://github.com/NVIDIA-Omniverse/PhysX) | BSD-3-Clause | Active | Community provider |
+| 3D physics, alt | [PhysX](https://github.com/NVIDIA-Omniverse/PhysX) | [Apache-2.0 source](https://github.com/NVIDIA-Omniverse/PhysX/blob/main/physx/LICENSE.md). Check the terms of ready-made binaries | 5.13.0, 2026-12 | Community provider |
+| 3D physics, watch | [Box3D](https://github.com/erincatto/box3d) | MIT | 0.1.0, alpha | Second adapter, to prove the port |
 | 2D physics | [Box2D](https://github.com/erincatto/box2d) | MIT | v3.2.0, 2026-10 | **Wrap**, default rigid body |
-| Navmesh | [Recast/Detour](https://github.com/recastnavigation/recastnavigation) | Zlib | Last push 2026-02 | **Wrap**, watch activity |
+| Navmesh | [Recast/Detour](https://github.com/recastnavigation/recastnavigation) | Zlib | Last release 2023, commits in 2026-12 | **Wrap**, pin a commit |
 | Shaders | [Slang](https://github.com/shader-slang/slang) | Apache-2.0 WITH LLVM-exception | v2026.24.2, 2026-12 | **Wrap**, proposed answer to [open question 9](../build/open-questions.md) |
 | Shader cross-compile | [SPIRV-Cross](https://github.com/KhronosGroup/SPIRV-Cross) | Apache-2.0 | Active | Tooling fallback |
 | Mesh processing | [meshoptimizer](https://github.com/zeux/meshoptimizer) | MIT | v1.3, 2026-09 | **Wrap** in the cooker |
@@ -148,7 +149,7 @@ Wrap by default. Each row sits behind an AnyGame interface so it can be replaced
 | Platform layer | [SDL3](https://github.com/libsdl-org/SDL) | Zlib | 3.4.20, 2026-11 | **Wrap** for window and input on desktop and mobile |
 | Audio mixer | [miniaudio](https://github.com/mackron/miniaudio) | Public domain or MIT-0 | Active | **Wrap**, default |
 | Spatial audio | [Steam Audio](https://github.com/ValveSoftware/steam-audio) | Apache-2.0 | Active | Optional module |
-| Scripting | [Luau](https://github.com/luau-lang/luau) | MIT | 0.748, 2026-11 | **Wrap**, default VM |
+| Scripting | [Luau](https://github.com/luau-lang/luau) | MIT | 0.751, 2026-12 | **Wrap**, default VM. Its compiler uses exceptions and its VM need not, so games ship bytecode and the VM only |
 | Transport | [GameNetworkingSockets](https://github.com/ValveSoftware/GameNetworkingSockets) | BSD-3-Clause | Last push 2026-10 | **Wrap** behind `net.transport` |
 | Profiling | [Tracy](https://github.com/wolfpld/tracy) | BSD-3-Clause | Active | **Wrap**, compiled out of shipping builds |
 | Debug UI | [Dear ImGui](https://github.com/ocornut/imgui) | MIT | Active | **Wrap**, tools only |

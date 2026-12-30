@@ -205,7 +205,7 @@ Prefer gender-neutral phrasing where possible, and let translators add the forms
 |---|---|
 | Text expansion | Layouts flex. Plan for strings much longer than English, especially short labels |
 | Right-to-left | Mirror layout, use bidirectional text shaping, and keep media controls and numbers correct |
-| Shaping | Use a shaping engine for Arabic, Indic and other complex scripts |
+| Shaping | Use a shaping engine for Arabic, Indic and other complex scripts. [Default: HarfBuzz with SheenBidi and libunibreak](28-libraries-and-profilers.md#-the-rest-of-a-game-by-port) |
 | CJK | Large glyph sets, on-demand font atlases, line-breaking rules |
 | Fonts | Fallback chain, per-locale font, licence covers embedding |
 | Size | Ship or download only the player's languages and voice packs |
