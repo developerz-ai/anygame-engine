@@ -7,18 +7,19 @@ Modding is not a feature added later: a mod is a package, loaded by the same mec
 | Tier | Language | Runs | For |
 |---|---|---|---|
 | Native | C++23 engine modules (plugins) | Full speed, hot-reloadable | Engine modules, performance-critical gameplay |
+| Declared | Kinds and verbs inside Luau, compiled to native systems ([declare the game](64-declare-the-game.md)) | Native C++, in batches | Most of a game |
 | Script | Lua (Luau-style typed dialect) by default; the VM is a plugin, so C#, Wren, AngelScript or WASM can be added | Sandboxed VM with CPU and memory quotas | Gameplay logic, UI, mods, map scripts |
 | Visual | Not in the core. Graphs (abilities, AI, quests) are text assets with schemas | Same VM | Agents write the text directly; a node UI can exist as a community package |
 | Data | Text assets with schemas | No code | Balancing, items, units, dialogue |
 
-Bindings for all tiers are generated from the reflection schema, so a new C++ component is scriptable the moment it compiles.
+**Choosing Lua costs nothing in rights, and as little as possible in speed** ([no penalty for Lua](64-declare-the-game.md#no-penalty-for-lua)). Bindings for all tiers are generated from the reflection schema, so a new C++ component is scriptable the moment it compiles.
 
 ## Modding, the Warcraft III lesson
 
 Warcraft III shipped its own World Editor: terrain, unit data editor, a trigger system (event, condition, action) that compiled to script, and maps as single shareable files that downloaded automatically when joining a lobby. Tower defence and the MOBA genre came out of it. AnyGame copies the whole recipe:
 
 - **A game can offer its tooling as a separate optional download:** the same CLI and text formats its developers use, never inside the game binary ([decision 013](../decisions/013-tooling-ships-separately.md)). A game may also ship its own in-game map tool as a package.
-- **Triggers.** Event-condition-action authoring that compiles to Lua; advanced modders drop into Lua directly.
+- **Triggers.** Event-condition-action authoring that compiles to the same game model as [declared rules](64-declare-the-game.md); advanced modders drop into Lua directly.
 - **Data overrides.** Every unit, item and ability is a data asset; a mod layers changes on top without replacing files, so two mods touching different fields do not conflict.
 - **Maps and modes as packages** that sync automatically in multiplayer, with content hashes so all peers run identical logic (required for lockstep).
 - **Capability sandbox.** A mod declares what it needs (`ui`, `gameplay.read`, `gameplay.write`, `net`, `files`). Scripts cannot touch the OS. Server decides which capabilities are allowed in ranked play.

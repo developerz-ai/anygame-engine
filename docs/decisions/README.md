@@ -22,3 +22,5 @@ One record per hard-to-reverse choice, with the rejected options. **Read before 
 | 016 | [The engine builds with CMake and Ninja](016-cmake-ninja-build.md) | accepted |
 | 017 | [The `ag` CLI is an interpreted Bun wrapper](017-ag-cli-bun-wrapper.md) | accepted |
 | 018 | [Any game may use the AnyGame badge](018-anygame-badges.md) | accepted |
+| 019 | [Cross-platform determinism may use controlled hardware floats](019-controlled-floats-for-determinism.md) | proposed |
+| 020 | [Games are declared in a typed vocabulary inside Luau](020-declaration-layer-in-luau.md) | proposed |

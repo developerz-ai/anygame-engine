@@ -8,7 +8,7 @@ Each layer depends only on layers below it. Tooling (CLI, live viewer, asset pip
 
 Rails won by making the common path one command and the uncommon path possible. AnyGame copies four habits:
 
-- **Convention over configuration.** A default project layout (`game/`, `client/`, `content/`, `server/`, `schema/`, `tests/`; see [project organisation](24-project-organization.md)). Put a component in `game/components/` and it is reflected, serialised, replicated and visible in `ag describe` and the live viewer with no registration code.
+- **Convention over configuration.** One folder per feature under `game/`, with shared assets in `content/` and levels in `places/` ([project organisation](24-project-organization.md)). Declare a component there and it is reflected, serialised, replicated and visible in `ag describe` and the live viewer with no registration code.
 - **Generators.** `ag new mygame --kit mmo`, `ag generate ability Fireball`, `ag generate service matchmaking` create working, tested code that follows house style.
 - **Full stack in the box.** Client, dedicated server, database migrations, background jobs and deployment descriptors come from the same project and run locally with `ag dev`.
 - **Escape hatches everywhere.** Each convention is a default module that can be replaced ([section 5](05-extending.md)).
