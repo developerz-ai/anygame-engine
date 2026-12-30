@@ -4,6 +4,8 @@
 
 Planned design as of 2026-11. Budgets are targets until CI measures them. The `resource` port is replaceable like any other.
 
+The clever part, prediction, deadlines, first start and shader stutter, is in [smart loading](57-smart-loading.md). This page owns the states and the rules.
+
 ## One lifecycle
 
 ```text
